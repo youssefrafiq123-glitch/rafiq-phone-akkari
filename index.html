@@ -1,0 +1,1935 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rafiq Phone Akkari - رفيق فون العكاري | هواتف، إكسسوارات، شحن ألعاب وصيانة</title>
+  <meta name="description" content="متجر رفيق فون العكاري بالرباط - بيع الهواتف الجديدة والمستعملة، الإكسسوارات الأصلية Apple & Samsung، شحن الألعاب الفوري، وخدمات الصيانة والبرمجة للهواتف والحواسب. توصيل لجميع مدن المغرب والدفع عند الاستلام." />
+
+  <!-- Google Fonts: Cairo & Tajawal -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Cairo', 'Tajawal', 'Segoe UI', 'Tahoma', 'sans-serif'],
+            display: ['Cairo', 'Tajawal', 'sans-serif']
+          },
+          colors: {
+            obsidian: '#070D19',
+            navy: '#0D172B',
+            navySoft: '#13213D',
+            techBlue: '#0EA5E9',
+            gold: '#D4AF37',
+            whatsapp: '#25D366',
+            whatsappDark: '#1DA851'
+          },
+          boxShadow: {
+            glowBlue: '0 0 30px rgba(14, 165, 233, 0.25)',
+            glowGold: '0 0 28px rgba(212, 175, 55, 0.25)',
+            cardSoft: '0 10px 30px -12px rgba(7, 13, 25, 0.14)'
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      font-family: 'Cairo', 'Tajawal', 'Segoe UI', Tahoma, sans-serif;
+      background-color: #f8fafc;
+      color: #0f172a;
+      overflow-x: hidden;
+    }
+
+    /* Smooth RTL Marquee Announcement Bar */
+    .marquee-viewport {
+      overflow: hidden;
+      position: relative;
+      direction: ltr;
+    }
+    .marquee-track {
+      display: flex;
+      width: max-content;
+      animation: marquee-scroll 28s linear infinite;
+      will-change: transform;
+    }
+    .marquee-viewport:hover .marquee-track {
+      animation-play-state: paused;
+    }
+    @keyframes marquee-scroll {
+      0% { transform: translateX(0%); }
+      100% { transform: translateX(-50%); }
+    }
+
+    /* Subtle Tech Grid Background */
+    .tech-grid-bg {
+      background-image:
+        radial-gradient(circle at 18% 25%, rgba(14, 165, 233, 0.20), transparent 36%),
+        radial-gradient(circle at 82% 20%, rgba(212, 175, 55, 0.15), transparent 32%),
+        radial-gradient(circle at 50% 90%, rgba(14, 165, 233, 0.14), transparent 40%),
+        linear-gradient(rgba(148, 163, 184, 0.06) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(148, 163, 184, 0.06) 1px, transparent 1px);
+      background-size: auto, auto, auto, 42px 42px, 42px 42px;
+    }
+
+    /* Floating WhatsApp Pulse */
+    @keyframes wa-pulse {
+      0% { transform: scale(1); opacity: 0.7; }
+      100% { transform: scale(1.65); opacity: 0; }
+    }
+    .wa-pulse-ring::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: 9999px;
+      background: #25D366;
+      animation: wa-pulse 2s cubic-bezier(0.24, 0, 0.38, 1) infinite;
+      z-index: -1;
+    }
+
+    /* Cart Badge Pop */
+    @keyframes badge-pop {
+      0% { transform: scale(1); }
+      40% { transform: scale(1.35); }
+      100% { transform: scale(1); }
+    }
+    .pop-once { animation: badge-pop 0.35s ease; }
+
+    /* Slide-in Drawer (RTL End = Left Side) */
+    #cartDrawerPanel {
+      transform: translateX(-105%);
+      transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    #cartDrawer.is-open #cartDrawerPanel {
+      transform: translateX(0);
+    }
+    #cartDrawer {
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.25s ease;
+    }
+    #cartDrawer.is-open {
+      pointer-events: auto;
+      opacity: 1;
+    }
+
+    /* Product Card Image Zoom */
+    .product-card:hover .product-img {
+      transform: scale(1.06);
+    }
+    .product-img {
+      transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Custom subtle scrollbar */
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: #0f172a0d; }
+    ::-webkit-scrollbar-thumb { background: #64748b66; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #0ea5e9; }
+
+    /* Modal Transition */
+    .modal-backdrop {
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+    }
+    .modal-backdrop.is-open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .modal-backdrop .modal-box {
+      transform: translateY(16px) scale(0.97);
+      transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .modal-backdrop.is-open .modal-box {
+      transform: translateY(0) scale(1);
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 antialiased selection:bg-sky-500 selection:text-white">
+
+  <!-- ===================== 1. ANNOUNCEMENT MARQUEE BAR ===================== -->
+  <div class="bg-gradient-to-l from-[#050A14] via-[#0B2347] to-[#050A14] text-white border-b border-sky-400/20 text-xs sm:text-sm font-semibold py-2.5 select-none">
+    <div class="marquee-viewport">
+      <div class="marquee-track">
+        <div class="flex items-center gap-10 px-6 whitespace-nowrap" dir="rtl">
+          <span class="flex items-center gap-2 text-sky-200">🚚 توصيل لجميع المدن المغربية — الدفع عند الاستلام (COD) — شحن فوري للألعاب وخدمات صيانة احترافية بالرباط (العكاري)</span>
+          <span class="text-amber-400">★</span>
+          <span class="flex items-center gap-2 text-white">📱 هواتف جديدة ومستعملة مفحوصة بعناية — إكسسوارات أصلية Apple &amp; Samsung</span>
+          <span class="text-amber-400">★</span>
+          <span class="flex items-center gap-2 text-emerald-300">⚡ شحن فري فاير وببجي فورياً عبر معرف اللاعب (Player ID)</span>
+          <span class="text-amber-400">★</span>
+        </div>
+        <div class="flex items-center gap-10 px-6 whitespace-nowrap" dir="rtl" aria-hidden="true">
+          <span class="flex items-center gap-2 text-sky-200">🚚 توصيل لجميع المدن المغربية — الدفع عند الاستلام (COD) — شحن فوري للألعاب وخدمات صيانة احترافية بالرباط (العكاري)</span>
+          <span class="text-amber-400">★</span>
+          <span class="flex items-center gap-2 text-white">📱 هواتف جديدة ومستعملة مفحوصة بعناية — إكسسوارات أصلية Apple &amp; Samsung</span>
+          <span class="text-amber-400">★</span>
+          <span class="flex items-center gap-2 text-emerald-300">⚡ شحن فري فاير وببجي فورياً عبر معرف اللاعب (Player ID)</span>
+          <span class="text-amber-400">★</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== 2. STICKY HEADER ===================== -->
+  <header class="sticky top-0 z-40 bg-[#070D19]/95 backdrop-blur-md border-b border-white/10 text-white shadow-lg">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-[72px] gap-3">
+
+        <!-- Brand Logo & Name -->
+        <a href="#top" class="flex items-center gap-3 shrink-0 group">
+          <div id="headerLogoSlot" class="w-12 h-12 rounded-full overflow-hidden ring-2 ring-amber-400/70 bg-white shadow-glowGold flex items-center justify-center shrink-0 transition-transform duration-300 group-hover:scale-105"></div>
+          <div class="leading-tight">
+            <div class="text-sm sm:text-base font-extrabold tracking-tight text-white flex items-center gap-1.5">
+              <span>رفيق فون العكاري</span>
+              <span class="inline-block w-2 h-2 rounded-full bg-emerald-400" title="مفتوح للطلبات"></span>
+            </div>
+            <div class="text-[11px] font-bold tracking-wider text-amber-300 uppercase" dir="ltr">RAFIQ PHONE AKKARI</div>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation -->
+        <nav class="hidden md:flex items-center gap-1 lg:gap-2 text-sm font-semibold">
+          <a href="#top" class="px-3 py-2 rounded-lg text-slate-200 hover:text-sky-300 hover:bg-white/5 transition">الرئيسية</a>
+          <a href="#products" class="px-3 py-2 rounded-lg text-slate-200 hover:text-sky-300 hover:bg-white/5 transition">المنتجات</a>
+          <a href="#products" onclick="setCategoryFilter('شحن الألعاب')" class="px-3 py-2 rounded-lg text-sky-300 hover:text-sky-200 hover:bg-sky-500/10 transition flex items-center gap-1">
+            <span>شحن الألعاب</span>
+            <span class="text-xs">⚡</span>
+          </a>
+          <a href="#services" class="px-3 py-2 rounded-lg text-slate-200 hover:text-sky-300 hover:bg-white/5 transition">خدمات الصيانة</a>
+          <a href="#contact" class="px-3 py-2 rounded-lg text-slate-200 hover:text-sky-300 hover:bg-white/5 transition">تواصل معنا</a>
+        </nav>
+
+        <!-- Actions: Social Icons + Settings + Cart + Mobile Menu -->
+        <div class="flex items-center gap-2">
+          <!-- Social Icons (Desktop) -->
+          <div id="headerSocials" class="hidden lg:flex items-center gap-1.5 pl-2 ml-2 border-l border-white/10"></div>
+
+          <!-- Settings Button -->
+          <button onclick="openSettingsModal()" title="إعدادات المتجر والشعار و Google Sheets" aria-label="إعدادات المتجر" class="p-2.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-slate-200 hover:text-amber-300 transition">
+            <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+            </svg>
+          </button>
+
+          <!-- Cart Button -->
+          <button onclick="toggleCart(true)" id="cartToggleBtn" aria-label="فتح سلة المشتريات" class="relative flex items-center gap-2 px-3 sm:px-4 py-2.5 rounded-xl bg-sky-500 hover:bg-sky-400 text-white font-bold text-sm shadow-glowBlue transition active:scale-95">
+            <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
+            </svg>
+            <span class="hidden sm:inline">السلة</span>
+            <span id="cartCountBadge" class="inline-flex items-center justify-center min-w-[22px] h-[22px] px-1.5 rounded-full bg-[#070D19] text-amber-300 text-xs font-extrabold tabular-nums">0</span>
+          </button>
+
+          <!-- Mobile Menu Button -->
+          <button onclick="toggleMobileMenu()" aria-label="القائمة" class="md:hidden p-2.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-white">
+            <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Dropdown Menu -->
+      <div id="mobileMenu" class="hidden md:hidden pb-4 pt-2 border-t border-white/10 space-y-3">
+        <div class="grid grid-cols-2 gap-2 text-sm font-semibold">
+          <a href="#top" onclick="toggleMobileMenu(false)" class="px-3 py-2.5 rounded-xl bg-white/5 hover:bg-white/10 text-slate-100">الرئيسية</a>
+          <a href="#products" onclick="toggleMobileMenu(false)" class="px-3 py-2.5 rounded-xl bg-white/5 hover:bg-white/10 text-slate-100">المنتجات</a>
+          <a href="#products" onclick="setCategoryFilter('شحن الألعاب'); toggleMobileMenu(false)" class="px-3 py-2.5 rounded-xl bg-sky-500/15 text-sky-300">شحن الألعاب ⚡</a>
+          <a href="#services" onclick="toggleMobileMenu(false)" class="px-3 py-2.5 rounded-xl bg-white/5 hover:bg-white/10 text-slate-100">خدمات الصيانة</a>
+          <a href="#contact" onclick="toggleMobileMenu(false)" class="px-3 py-2.5 rounded-xl bg-white/5 hover:bg-white/10 text-slate-100">تواصل معنا</a>
+          <button onclick="openSettingsModal(); toggleMobileMenu(false)" class="text-right px-3 py-2.5 rounded-xl bg-amber-500/15 text-amber-300">⚙️ إعدادات المتجر</button>
+        </div>
+        <div class="flex items-center justify-between pt-2 border-t border-white/10">
+          <span class="text-xs text-slate-400">تابعنا على:</span>
+          <div id="mobileSocials" class="flex items-center gap-2"></div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===================== 3. HERO SECTION ===================== -->
+  <section id="top" class="relative bg-[#070D19] text-white overflow-hidden">
+    <!-- Optional Custom Cover Background Image -->
+    <div id="heroCoverBg" class="absolute inset-0 bg-cover bg-center opacity-25 transition-all duration-500"></div>
+    <div class="absolute inset-0 tech-grid-bg bg-gradient-to-b from-[#070D19]/80 via-[#0A1326]/90 to-[#0D172B]"></div>
+
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 lg:py-20">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
+
+        <!-- Hero Content -->
+        <div class="lg:col-span-7 space-y-6 text-center lg:text-right">
+          <div class="inline-flex flex-wrap items-center justify-center lg:justify-start gap-2">
+            <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-sky-500/15 border border-sky-400/30 text-sky-300 text-xs sm:text-sm font-bold">
+              <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+              الرباط — حي العكاري • توصيل لجميع المدن
+            </span>
+            <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-amber-400/15 border border-amber-400/30 text-amber-300 text-xs font-bold">
+              ★ +4.9K متابع على فيسبوك
+            </span>
+          </div>
+
+          <h1 class="text-3xl sm:text-4xl lg:text-5xl font-black leading-[1.22] tracking-tight text-white">
+            وجهتك الموثوقة لـ
+            <span class="text-transparent bg-clip-text bg-gradient-to-l from-sky-300 via-sky-400 to-amber-300">الهواتف، الإكسسوارات</span>،
+            شحن الألعاب والصيانة الاحترافية
+          </h1>
+
+          <p class="text-slate-300 text-base sm:text-lg leading-relaxed max-w-2xl mx-auto lg:mx-0">
+            في <strong class="text-white">Rafiq Phone Akkari (رفيق فون العكاري)</strong> نقدم لك هواتف جديدة ومستعملة بحالة ممتازة، إكسسوارات أصلية <span dir="ltr" class="font-semibold text-amber-300">Apple &amp; Samsung</span>، شحن فوري لجميع الألعاب، وصيانة متكاملة للهواتف والحواسب — مع <strong class="text-emerald-300">الدفع عند الاستلام (COD)</strong>.
+          </p>
+
+          <!-- Hero CTAs -->
+          <div class="flex flex-wrap items-center justify-center lg:justify-start gap-3 pt-1">
+            <a href="#products" class="px-6 py-3.5 rounded-2xl bg-sky-500 hover:bg-sky-400 text-white font-extrabold text-sm sm:text-base shadow-glowBlue transition active:scale-95 flex items-center gap-2">
+              <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
+              </svg>
+              تصفح المنتجات
+            </a>
+            <a href="#products" onclick="setCategoryFilter('شحن الألعاب')" class="px-5 py-3.5 rounded-2xl bg-white/10 hover:bg-white/15 border border-sky-400/35 text-sky-200 font-bold text-sm sm:text-base transition active:scale-95 flex items-center gap-2">
+              <span>شحن الألعاب</span>
+              <span>⚡</span>
+            </a>
+            <a href="#services" class="px-5 py-3.5 rounded-2xl bg-[#25D366] hover:bg-[#1DA851] text-white font-extrabold text-sm sm:text-base shadow-lg transition active:scale-95 flex items-center gap-2">
+              <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
+              </svg>
+              احجز صيانة الآن
+            </a>
+          </div>
+
+          <!-- Trust Features Strip -->
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-4">
+            <div class="bg-white/5 border border-white/10 rounded-2xl p-3 text-center">
+              <div class="text-lg mb-0.5">💵</div>
+              <div class="text-xs font-bold text-white">الدفع عند الاستلام</div>
+              <div class="text-[11px] text-slate-400">COD بكل أمان</div>
+            </div>
+            <div class="bg-white/5 border border-white/10 rounded-2xl p-3 text-center">
+              <div class="text-lg mb-0.5">🚚</div>
+              <div class="text-xs font-bold text-white">توصيل لكل المدن</div>
+              <div class="text-[11px] text-slate-400">شحن سريع ومضمون</div>
+            </div>
+            <div class="bg-white/5 border border-white/10 rounded-2xl p-3 text-center">
+              <div class="text-lg mb-0.5">🛡️</div>
+              <div class="text-xs font-bold text-white">منتجات أصلية 100%</div>
+              <div class="text-[11px] text-slate-400">فحص وضمان الجودة</div>
+            </div>
+            <div class="bg-white/5 border border-white/10 rounded-2xl p-3 text-center">
+              <div class="text-lg mb-0.5">⚡</div>
+              <div class="text-xs font-bold text-white">شحن ألعاب فوري</div>
+              <div class="text-[11px] text-slate-400">Free Fire • PUBG</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Hero Brand Showcase Card -->
+        <div class="lg:col-span-5 flex justify-center">
+          <div class="relative w-full max-w-[360px]">
+            <div class="absolute -inset-2 rounded-[2.2rem] bg-gradient-to-tr from-sky-500/40 via-amber-400/30 to-sky-400/40 blur-xl opacity-70"></div>
+            <div class="relative bg-gradient-to-b from-slate-900/95 to-[#070D19] border border-white/15 rounded-[2rem] p-5 shadow-2xl">
+              <div id="heroLogoShowcase" class="aspect-square w-full rounded-2xl overflow-hidden bg-white flex items-center justify-center p-2 ring-2 ring-amber-400/50 shadow-inner"></div>
+              <div class="mt-4 flex items-center justify-between gap-2 text-xs">
+                <a href="https://maps.app.goo.gl/X9QfxL1DzeZWBYVN8?g_st=ac" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 text-sky-300 hover:text-sky-200 font-bold">
+                  <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+                  </svg>
+                  حي العكاري، الرباط
+                </a>
+                <a href="https://wa.me/212703060971" target="_blank" rel="noopener" dir="ltr" class="inline-flex items-center gap-1 text-emerald-400 hover:text-emerald-300 font-bold tabular-nums">
+                  +212 703-060971
+                </a>
+              </div>
+              <div class="mt-3 grid grid-cols-3 gap-1.5 text-[11px] font-bold text-center">
+                <span class="py-1.5 rounded-lg bg-white/5 text-slate-200 border border-white/10">بيع الهواتف</span>
+                <span class="py-1.5 rounded-lg bg-white/5 text-amber-300 border border-amber-400/20">صيانة PC &amp; Phone</span>
+                <span class="py-1.5 rounded-lg bg-white/5 text-sky-300 border border-sky-400/20">شحن الألعاب</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== 4. PRODUCTS CATALOG SECTION ===================== -->
+  <section id="products" class="py-12 sm:py-16 bg-slate-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+      <!-- Section Heading & Data Source Status -->
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
+        <div>
+          <span class="inline-block px-3 py-1 rounded-full bg-sky-100 text-sky-700 text-xs font-extrabold mb-2">المتجر الإلكتروني</span>
+          <h2 class="text-2xl sm:text-3xl font-black text-slate-900">تصفح أحدث المنتجات والعروض</h2>
+          <p class="text-slate-600 text-sm sm:text-base mt-1">اختر التصنيف المناسب وأضف طلبك للسلة ثم أرسله مباشرة عبر واتساب — الدفع عند الاستلام!</p>
+        </div>
+
+        <!-- Google Sheets Connection Status Pill -->
+        <div class="flex flex-wrap items-center gap-2">
+          <div id="dataSourceBadge" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-amber-50 border border-amber-200 text-amber-800 text-xs font-bold">
+            <span class="w-2 h-2 rounded-full bg-amber-500"></span>
+            <span>وضع العرض التجريبي (8 منتجات افتراضية)</span>
+          </div>
+          <button onclick="openSettingsModal('sheets')" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white hover:bg-slate-100 border border-slate-200 text-slate-700 text-xs font-bold transition shadow-sm">
+            <svg class="w-4 h-4 text-sky-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+            </svg>
+            ربط Google Sheets
+          </button>
+        </div>
+      </div>
+
+      <!-- Filter Pills + Search + Sort Toolbar -->
+      <div class="bg-white border border-slate-200/80 rounded-2xl p-3 sm:p-4 shadow-sm mb-8 space-y-3">
+        <!-- Category Filter Buttons -->
+        <div id="categoryFilters" class="flex items-center gap-2 overflow-x-auto pb-1"></div>
+
+        <!-- Search & Sort Row -->
+        <div class="flex flex-col sm:flex-row gap-3 pt-2 border-t border-slate-100">
+          <div class="relative flex-1">
+            <svg class="w-5 h-5 text-slate-400 absolute right-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+            </svg>
+            <input id="searchInput" type="search" oninput="renderProducts()" placeholder="ابحث عن هاتف، شاحن، سماعات، فري فاير، ببجي..." class="w-full pr-11 pl-4 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-sky-500/40 focus:border-sky-500 transition" />
+          </div>
+          <div class="flex items-center gap-2">
+            <select id="sortSelect" onchange="renderProducts()" aria-label="ترتيب المنتجات" class="px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm font-semibold text-slate-700 focus:outline-none focus:ring-2 focus:ring-sky-500/40 focus:border-sky-500">
+              <option value="default">الترتيب الافتراضي</option>
+              <option value="price-asc">السعر: من الأقل للأعلى</option>
+              <option value="price-desc">السعر: من الأعلى للأقل</option>
+              <option value="discount">أكبر نسبة تخفيض</option>
+            </select>
+            <button onclick="reloadProductsFromSheet()" title="إعادة تحميل المنتجات" class="p-2.5 rounded-xl bg-slate-100 hover:bg-sky-50 text-slate-700 hover:text-sky-600 border border-slate-200 transition">
+              <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Loading Skeleton -->
+      <div id="productsLoading" class="hidden grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5"></div>
+
+      <!-- Products Grid -->
+      <div id="productsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5"></div>
+
+      <!-- Empty Search State -->
+      <div id="productsEmpty" class="hidden text-center py-14 bg-white border border-dashed border-slate-300 rounded-2xl">
+        <div class="text-4xl mb-3">🔍</div>
+        <h3 class="text-lg font-extrabold text-slate-800">لم نعثر على منتجات مطابقة لبحثك</h3>
+        <p class="text-sm text-slate-500 mt-1 mb-4">جرّب كلمة بحث أخرى أو اختر تصنيف "الكل".</p>
+        <button onclick="resetFilters()" class="px-5 py-2.5 rounded-xl bg-sky-500 hover:bg-sky-600 text-white text-sm font-bold transition">إظهار جميع المنتجات</button>
+      </div>
+
+      <!-- Condition Legend & Gaming Info Strip -->
+      <div class="mt-8 bg-white border border-slate-200 rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3 text-xs">
+        <div class="flex flex-wrap items-center gap-2 font-bold">
+          <span class="text-slate-500 ml-1">دليل شارات الجودة:</span>
+          <span class="px-2.5 py-1 rounded-full bg-emerald-600 text-white">جديد</span>
+          <span class="px-2.5 py-1 rounded-full bg-orange-500 text-white">مستعمل - حالة ممتازة</span>
+          <span class="px-2.5 py-1 rounded-full bg-gradient-to-l from-amber-500 to-sky-600 text-white">أصلي 100%</span>
+          <span class="px-2.5 py-1 rounded-full bg-slate-600 text-white">عادي / اقتصادي</span>
+          <span class="px-2.5 py-1 rounded-full bg-gradient-to-l from-sky-500 to-indigo-600 text-white">شحن فوري ⚡</span>
+        </div>
+        <span class="text-slate-500 font-medium">🎮 لمنتجات شحن الألعاب، أدخل <strong class="text-sky-700">معرف اللاعب (Player ID)</strong> قبل الإضافة للسلة.</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== 5. SERVICES SECTION (MAINTENANCE & PROGRAMMING) ===================== -->
+  <section id="services" class="relative py-14 sm:py-20 bg-[#070D19] text-white overflow-hidden">
+    <div class="absolute inset-0 tech-grid-bg opacity-70"></div>
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+      <div class="text-center max-w-2xl mx-auto mb-12">
+        <span class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-sky-500/15 border border-sky-400/30 text-sky-300 text-xs font-extrabold mb-3">
+          🛠️ مركز رفيق فون التقني — الرباط (العكاري)
+        </span>
+        <h2 class="text-2xl sm:text-4xl font-black text-white">خدمات الصيانة والبرمجة الاحترافية</h2>
+        <p class="text-slate-300 text-sm sm:text-base mt-3 leading-relaxed">
+          نقدم حلولاً سريعة وموثوقة لصيانة وبرمجة الهواتف الذكية والحواسب بجميع أنواعها. اختر الخدمة المطلوبة واحجز موعدك مباشرة عبر واتساب.
+        </p>
+      </div>
+
+      <div id="servicesGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+    </div>
+  </section>
+
+  <!-- ===================== 6. FOOTER & OFFICIAL CONTACT ===================== -->
+  <footer id="contact" class="bg-[#050912] text-slate-300 border-t border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+
+        <!-- Column 1: Brand -->
+        <div class="space-y-4">
+          <div class="flex items-center gap-3">
+            <div id="footerLogoSlot" class="w-14 h-14 rounded-full overflow-hidden ring-2 ring-amber-400/60 bg-white flex items-center justify-center shrink-0"></div>
+            <div>
+              <h3 class="text-lg font-black text-white">رفيق فون العكاري</h3>
+              <p class="text-xs font-bold text-amber-300 tracking-wider uppercase" dir="ltr">RAFIQ PHONE AKKARI</p>
+            </div>
+          </div>
+          <p class="text-sm text-slate-400 leading-relaxed">
+            متجركم المتكامل بالرباط (العكاري) لبيع الهواتف الجديدة والمستعملة، الإكسسوارات الأصلية، شحن الألعاب الفوري، وخدمات الصيانة والبرمجة الاحترافية.
+          </p>
+          <div id="footerSocials" class="flex items-center gap-2 pt-1"></div>
+        </div>
+
+        <!-- Column 2: Quick Links -->
+        <div>
+          <h4 class="text-white font-extrabold text-base mb-4 flex items-center gap-2">
+            <span class="w-1.5 h-5 rounded-full bg-sky-400"></span>
+            روابط سريعة
+          </h4>
+          <ul class="space-y-2.5 text-sm">
+            <li><a href="#top" class="hover:text-sky-300 transition flex items-center gap-2">‹ الرئيسية</a></li>
+            <li><a href="#products" onclick="setCategoryFilter('الكل')" class="hover:text-sky-300 transition flex items-center gap-2">‹ جميع المنتجات</a></li>
+            <li><a href="#products" onclick="setCategoryFilter('هواتف جديدة')" class="hover:text-sky-300 transition flex items-center gap-2">‹ هواتف جديدة ومستعملة</a></li>
+            <li><a href="#products" onclick="setCategoryFilter('شحن الألعاب')" class="hover:text-sky-300 transition flex items-center gap-2">‹ شحن الألعاب (Free Fire &amp; PUBG)</a></li>
+            <li><a href="#services" class="hover:text-sky-300 transition flex items-center gap-2">‹ خدمات الصيانة والبرمجة</a></li>
+            <li><button onclick="openSettingsModal()" class="hover:text-amber-300 transition flex items-center gap-2">‹ إعدادات المتجر وربط الجدول</button></li>
+          </ul>
+        </div>
+
+        <!-- Column 3: Official Contact -->
+        <div>
+          <h4 class="text-white font-extrabold text-base mb-4 flex items-center gap-2">
+            <span class="w-1.5 h-5 rounded-full bg-amber-400"></span>
+            معلومات التواصل
+          </h4>
+          <ul class="space-y-3 text-sm">
+            <li>
+              <a id="footerPhoneLink" href="tel:+212703060971" class="flex items-center gap-3 hover:text-white transition group">
+                <span class="w-9 h-9 rounded-xl bg-white/5 border border-white/10 group-hover:border-sky-400/50 flex items-center justify-center text-sky-400 shrink-0">📞</span>
+                <div>
+                  <div class="text-[11px] text-slate-400">الهاتف والواتساب</div>
+                  <div id="footerPhoneText" dir="ltr" class="font-bold text-white tabular-nums">+212 703-060971</div>
+                </div>
+              </a>
+            </li>
+            <li>
+              <a id="footerEmailLink" href="mailto:youssefrafiq123@gmail.com" class="flex items-center gap-3 hover:text-white transition group">
+                <span class="w-9 h-9 rounded-xl bg-white/5 border border-white/10 group-hover:border-sky-400/50 flex items-center justify-center text-amber-300 shrink-0">✉️</span>
+                <div>
+                  <div class="text-[11px] text-slate-400">البريد الإلكتروني</div>
+                  <div id="footerEmailText" class="font-semibold text-white break-all">youssefrafiq123@gmail.com</div>
+                </div>
+              </a>
+            </li>
+            <li class="flex items-center gap-3">
+              <span class="w-9 h-9 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center text-emerald-400 shrink-0">📍</span>
+              <div>
+                <div class="text-[11px] text-slate-400">العنوان</div>
+                <div class="font-semibold text-white">حي العكاري، الرباط، المغرب</div>
+              </div>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Column 4: Map & Location CTA -->
+        <div>
+          <h4 class="text-white font-extrabold text-base mb-4 flex items-center gap-2">
+            <span class="w-1.5 h-5 rounded-full bg-emerald-400"></span>
+            موقع المحل
+          </h4>
+          <div class="rounded-2xl bg-gradient-to-br from-[#0D1A33] to-[#081020] border border-white/10 p-4 space-y-3">
+            <div class="flex items-center gap-2.5 text-sm font-bold text-white">
+              <span class="w-8 h-8 rounded-lg bg-sky-500/20 text-sky-300 flex items-center justify-center">🗺️</span>
+              <span>زورونا في حي العكاري، الرباط</span>
+            </div>
+            <p class="text-xs text-slate-400 leading-relaxed">
+              تجدوننا بسهولة عبر خرائط جوجل للاستلام المباشر أو خدمات الصيانة والبرمجة الفورية.
+            </p>
+            <a id="footerMapsBtn" href="https://maps.app.goo.gl/X9QfxL1DzeZWBYVN8?g_st=ac" target="_blank" rel="noopener" class="w-full inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-sky-500 hover:bg-sky-400 text-white font-extrabold text-sm transition shadow-glowBlue">
+              <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+              </svg>
+              موقعنا على الخريطة
+            </a>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="mt-10 pt-6 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-400">
+        <div>© 2026 <strong class="text-white">Rafiq Phone Akkari - رفيق فون العكاري</strong>. جميع الحقوق محفوظة.</div>
+        <div class="flex items-center gap-2">
+          <span class="px-2.5 py-1 rounded-full bg-emerald-500/10 border border-emerald-400/25 text-emerald-300 font-bold">💵 الدفع عند الاستلام (COD)</span>
+          <span class="px-2.5 py-1 rounded-full bg-sky-500/10 border border-sky-400/25 text-sky-300 font-bold">🚚 توصيل لكل المغرب</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===================== 7. FLOATING WHATSAPP BUTTON ===================== -->
+  <a id="floatingWaBtn" href="https://wa.me/212703060971?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%20Rafiq%20Phone%20Akkari%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%A7%D8%B1%20%D8%B9%D9%86%20%D8%A3%D8%AD%D8%AF%20%D8%A7%D9%84%D9%85%D9%86%D8%AA%D8%AC%D8%A7%D8%AA%20%D8%A3%D9%88%20%D8%A7%D9%84%D8%AE%D8%AF%D9%85%D8%A7%D8%AA." target="_blank" rel="noopener" aria-label="تواصل عبر واتساب" class="fixed bottom-5 left-5 z-30 group flex items-center gap-2.5">
+    <span class="hidden sm:inline-flex items-center px-3.5 py-2 rounded-full bg-[#070D19] border border-emerald-400/30 text-white text-xs font-bold shadow-xl opacity-0 translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-200 whitespace-nowrap">
+      استفسار سريع عبر واتساب 💬
+    </span>
+    <span class="relative wa-pulse-ring w-14 h-14 rounded-full bg-[#25D366] hover:bg-[#1DA851] text-white flex items-center justify-center shadow-2xl transition-transform duration-200 group-hover:scale-105">
+      <svg class="w-7 h-7 fill-current" viewBox="0 0 24 24">
+        <path d="M20.52 3.48A11.86 11.86 0 0012.06 0C5.5 0 .16 5.34.16 11.9c0 2.1.55 4.14 1.6 5.95L.05 24l6.3-1.65a11.86 11.86 0 005.71 1.46h.01c6.55 0 11.9-5.34 11.9-11.9 0-3.18-1.24-6.17-3.45-8.43zM12.07 21.8h-.01a9.87 9.87 0 01-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 01-1.51-5.27c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.13 1.03 7 2.9a9.82 9.82 0 012.9 7c0 5.45-4.44 9.89-9.91 9.89zm5.43-7.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.25-.46-2.38-1.47-.88-.78-1.47-1.75-1.64-2.04-.17-.3-.02-.46.13-.6.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.2 5.08 4.49.71.3 1.26.49 1.69.62.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35z"/>
+      </svg>
+    </span>
+  </a>
+
+  <!-- ===================== 8. SLIDE-OVER SHOPPING CART DRAWER ===================== -->
+  <div id="cartDrawer" class="fixed inset-0 z-50" aria-hidden="true">
+    <!-- Backdrop -->
+    <div onclick="toggleCart(false)" class="absolute inset-0 bg-slate-950/65 backdrop-blur-sm"></div>
+
+    <!-- Drawer Panel (Slides from Left in RTL) -->
+    <aside id="cartDrawerPanel" class="absolute top-0 bottom-0 left-0 w-full max-w-[440px] bg-white text-slate-900 shadow-2xl flex flex-col">
+      <!-- Drawer Header -->
+      <div class="px-5 py-4 bg-[#070D19] text-white flex items-center justify-between border-b border-white/10">
+        <div class="flex items-center gap-2.5">
+          <span class="w-9 h-9 rounded-xl bg-sky-500/20 text-sky-300 flex items-center justify-center">🛒</span>
+          <div>
+            <h3 class="text-base font-extrabold">سلة المشتريات</h3>
+            <p class="text-[11px] text-slate-400">الدفع نقداً عند الاستلام (COD)</p>
+          </div>
+        </div>
+        <button onclick="toggleCart(false)" aria-label="إغلاق السلة" class="p-2 rounded-xl bg-white/10 hover:bg-white/20 text-white transition">
+          <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Drawer Body (Scrollable) -->
+      <div class="flex-1 overflow-y-auto p-5 space-y-5">
+        <!-- COD Notice -->
+        <div class="flex items-center gap-2.5 p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-bold">
+          <span class="text-base">💵</span>
+          <span>طريقة الدفع: <strong>الدفع نقداً عند الاستلام (COD)</strong> — توصيل لجميع مدن المغرب.</span>
+        </div>
+
+        <!-- Cart Items Container -->
+        <div id="cartItemsList" class="space-y-3"></div>
+
+        <!-- Empty Cart State -->
+        <div id="cartEmptyState" class="text-center py-10">
+          <div class="text-5xl mb-3 opacity-80">🛍️</div>
+          <h4 class="text-base font-extrabold text-slate-800">سلتك فارغة حالياً</h4>
+          <p class="text-xs text-slate-500 mt-1 mb-4">أضف منتجات من المتجر لإتمام طلبك عبر واتساب.</p>
+          <button onclick="toggleCart(false)" class="px-5 py-2.5 rounded-xl bg-sky-500 hover:bg-sky-600 text-white text-xs font-bold transition">تصفح المنتجات</button>
+        </div>
+
+        <!-- Checkout Form -->
+        <form id="checkoutForm" onsubmit="submitOrderToWhatsApp(event)" class="hidden pt-4 border-t border-slate-200 space-y-3">
+          <h4 class="text-sm font-black text-slate-900 flex items-center gap-2">
+            <span class="w-1.5 h-4 rounded-full bg-sky-500"></span>
+            معلومات إتمام الطلب
+          </h4>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">الاسم الكامل <span class="text-rose-500">*</span></label>
+            <input id="custName" type="text" required placeholder="مثال: يوسف بنعلي" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-sky-500/40 focus:border-sky-500" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">رقم الهاتف <span class="text-rose-500">*</span></label>
+            <input id="custPhone" type="tel" dir="ltr" required placeholder="06XXXXXXXX" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm text-right focus:outline-none focus:ring-2 focus:ring-sky-500/40 focus:border-sky-500" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">المدينة <span class="text-rose-500">*</span></label>
+            <input id="custCity" list="moroccoCities" type="text" required placeholder="مثال: الرباط - العكاري" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-sky-500/40 focus:border-sky-500" />
+            <datalist id="moroccoCities">
+              <option value="الرباط - العكاري"></option>
+              <option value="الرباط"></option>
+              <option value="سلا"></option>
+              <option value="تمارة"></option>
+              <option value="الدار البيضاء"></option>
+              <option value="طنجة"></option>
+              <option value="فاس"></option>
+              <option value="مراكش"></option>
+              <option value="أكادير"></option>
+              <option value="مكناس"></option>
+              <option value="وجدة"></option>
+              <option value="تطوان"></option>
+              <option value="القنيطرة"></option>
+            </datalist>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">ملاحظة إضافية (اختياري)</label>
+            <textarea id="custNote" rows="2" placeholder="العنوان بالتفصيل أو وقت التوصيل المناسب..." class="w-full px-3.5 py-2 rounded-xl bg-slate-50 border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-sky-500/40 focus:border-sky-500"></textarea>
+          </div>
+        </form>
+      </div>
+
+      <!-- Drawer Footer -->
+      <div id="cartFooter" class="hidden p-5 bg-slate-50 border-t border-slate-200 space-y-3">
+        <div class="space-y-1.5 text-sm">
+          <div class="flex items-center justify-between text-slate-600">
+            <span>طريقة الدفع:</span>
+            <span class="font-bold text-emerald-700">نقداً عند الاستلام (COD)</span>
+          </div>
+          <div class="flex items-center justify-between text-slate-900 text-lg font-black pt-1.5 border-t border-slate-200">
+            <span>المجموع الكلي:</span>
+            <span id="cartTotalText" class="text-sky-700 tabular-nums">0 د.م</span>
+          </div>
+        </div>
+        <button type="submit" form="checkoutForm" class="w-full py-3.5 px-4 rounded-2xl bg-[#25D366] hover:bg-[#1DA851] text-white font-black text-base shadow-lg transition active:scale-[0.98] flex items-center justify-center gap-2">
+          <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24">
+            <path d="M20.52 3.48A11.86 11.86 0 0012.06 0C5.5 0 .16 5.34.16 11.9c0 2.1.55 4.14 1.6 5.95L.05 24l6.3-1.65a11.86 11.86 0 005.71 1.46h.01c6.55 0 11.9-5.34 11.9-11.9 0-3.18-1.24-6.17-3.45-8.43zM12.07 21.8h-.01a9.87 9.87 0 01-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 01-1.51-5.27c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.13 1.03 7 2.9a9.82 9.82 0 012.9 7c0 5.45-4.44 9.89-9.91 9.89z"/>
+          </svg>
+          إرسال الطلب عبر واتساب
+        </button>
+        <div class="flex items-center justify-between gap-2 text-xs">
+          <button type="button" onclick="copyOrderSummary()" class="text-slate-600 hover:text-sky-700 font-bold transition">📋 نسخ تفاصيل الطلب</button>
+          <button type="button" onclick="clearCart()" class="text-rose-600 hover:text-rose-700 font-bold transition">🗑️ تفريغ السلة</button>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <!-- ===================== 9. SERVICE BOOKING MODAL ===================== -->
+  <div id="serviceModal" class="modal-backdrop fixed inset-0 z-50 flex items-center justify-center p-4">
+    <div onclick="closeServiceModal()" class="absolute inset-0 bg-slate-950/70 backdrop-blur-sm"></div>
+    <div class="modal-box relative w-full max-w-lg bg-white rounded-3xl shadow-2xl overflow-hidden">
+      <div class="px-6 py-4 bg-[#070D19] text-white flex items-center justify-between">
+        <div>
+          <p class="text-[11px] font-bold text-sky-300">حجز خدمة صيانة وبرمجة</p>
+          <h3 id="serviceModalTitle" class="text-base sm:text-lg font-black">—</h3>
+        </div>
+        <button onclick="closeServiceModal()" aria-label="إغلاق" class="p-2 rounded-xl bg-white/10 hover:bg-white/20 text-white">
+          <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+      <form onsubmit="submitServiceBooking(event)" class="p-6 space-y-4">
+        <input type="hidden" id="srvSelectedName" />
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">الاسم الكامل <span class="text-rose-500">*</span></label>
+          <input id="srvCustName" type="text" required placeholder="أدخل اسمك الكامل" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-sky-500/40 focus:border-sky-500" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">نوع الجهاز / الموديل <span class="text-rose-500">*</span></label>
+          <input id="srvDevice" type="text" required placeholder="مثال: iPhone 13 Pro / Samsung A54 / HP Pavilion" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-sky-500/40 focus:border-sky-500" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">وصف المشكل أو الطلب <span class="text-rose-500">*</span></label>
+          <textarea id="srvDesc" rows="3" required placeholder="اشرح المشكل باختصار لنفيدك بالتكلفة والوقت المتوقع..." class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-sky-500/40 focus:border-sky-500"></textarea>
+        </div>
+        <button type="submit" class="w-full py-3.5 rounded-2xl bg-[#25D366] hover:bg-[#1DA851] text-white font-black text-sm sm:text-base shadow-lg transition active:scale-[0.98] flex items-center justify-center gap-2">
+          <span>إرسال طلب الحجز عبر واتساب</span>
+          <span>💬</span>
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ===================== 10. STORE SETTINGS MODAL ===================== -->
+  <div id="settingsModal" class="modal-backdrop fixed inset-0 z-50 flex items-center justify-center p-4">
+    <div onclick="closeSettingsModal()" class="absolute inset-0 bg-slate-950/70 backdrop-blur-sm"></div>
+    <div class="modal-box relative w-full max-w-xl bg-white rounded-3xl shadow-2xl overflow-hidden max-h-[90vh] flex flex-col">
+      <div class="px-6 py-4 bg-[#070D19] text-white flex items-center justify-between shrink-0">
+        <div>
+          <h3 class="text-base sm:text-lg font-black">⚙️ إعدادات المتجر، الشعار و Google Sheets</h3>
+          <p class="text-[11px] text-slate-400">تُحفظ الإعدادات محلياً في متصفحك لتجربتها فوراً</p>
+        </div>
+        <button onclick="closeSettingsModal()" aria-label="إغلاق" class="p-2 rounded-xl bg-white/10 hover:bg-white/20 text-white">
+          <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <form onsubmit="saveSettings(event)" class="p-6 space-y-5 overflow-y-auto flex-1">
+        <!-- Logo Mode -->
+        <div class="space-y-2.5">
+          <label class="block text-sm font-extrabold text-slate-900">1. الشعار (Logo)</label>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 text-xs font-bold">
+            <label class="flex items-center gap-2 p-2.5 rounded-xl border border-slate-200 bg-slate-50 cursor-pointer has-[:checked]:border-sky-500 has-[:checked]:bg-sky-50">
+              <input type="radio" name="logoMode" value="official" class="accent-sky-600" />
+              <span>الشعار الرسمي المرفق</span>
+            </label>
+            <label class="flex items-center gap-2 p-2.5 rounded-xl border border-slate-200 bg-slate-50 cursor-pointer has-[:checked]:border-sky-500 has-[:checked]:bg-sky-50">
+              <input type="radio" name="logoMode" value="svg" class="accent-sky-600" />
+              <span>شعار دائري SVG</span>
+            </label>
+            <label class="flex items-center gap-2 p-2.5 rounded-xl border border-slate-200 bg-slate-50 cursor-pointer has-[:checked]:border-sky-500 has-[:checked]:bg-sky-50">
+              <input type="radio" name="logoMode" value="custom" class="accent-sky-600" />
+              <span>رابط صورة مخصص</span>
+            </label>
+          </div>
+          <input id="setCustomLogoUrl" type="url" dir="ltr" placeholder="https://example.com/logo.png" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs text-left focus:outline-none focus:ring-2 focus:ring-sky-500/40" />
+        </div>
+
+        <!-- Custom Cover Image -->
+        <div class="space-y-1.5">
+          <label class="block text-sm font-extrabold text-slate-900">2. رابط صورة الغلاف (Cover / Banner) — اختياري</label>
+          <input id="setCoverUrl" type="url" dir="ltr" placeholder="https://example.com/banner.jpg" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs text-left focus:outline-none focus:ring-2 focus:ring-sky-500/40" />
+        </div>
+
+        <!-- Google Sheets CSV URL -->
+        <div class="space-y-2 p-4 rounded-2xl bg-sky-50/70 border border-sky-200">
+          <label class="block text-sm font-extrabold text-sky-950">3. رابط Google Sheets المنشور (CSV URL)</label>
+          <input id="setSheetUrl" type="url" dir="ltr" placeholder="https://docs.google.com/spreadsheets/d/e/.../pub?output=csv" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-sky-200 text-xs text-left focus:outline-none focus:ring-2 focus:ring-sky-500" />
+          <div class="text-[11px] text-slate-600 leading-relaxed">
+            <strong>الأعمدة المطلوبة في الصف الأول:</strong>
+            <div dir="ltr" class="mt-1 p-2 rounded-lg bg-white border border-sky-100 font-mono text-[11px] text-slate-800 select-all overflow-x-auto">
+              id,name,price,old_price,category,condition,image
+            </div>
+            <p class="mt-1.5">طريقة النشر: من Google Sheets اضغط <strong>ملف ← مشاركة ← نشر على الويب ← اختر CSV</strong> ثم انسخ الرابط هنا.</p>
+          </div>
+          <button type="button" onclick="copyCsvHeader()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white hover:bg-sky-100 border border-sky-200 text-sky-800 text-xs font-bold transition">
+            📋 نسخ ترويسة الأعمدة (CSV)
+          </button>
+        </div>
+
+        <!-- Permanent Deployment Note -->
+        <div class="p-3 rounded-xl bg-amber-50 border border-amber-200 text-amber-900 text-xs leading-relaxed">
+          <strong>ملاحظة للنشر الدائم للزبائن:</strong> لتثبيت الرابط بشكل دائم لجميع الزوار، الصق رابط CSV أيضاً داخل المتغير <code dir="ltr" class="bg-white px-1.5 py-0.5 rounded font-mono font-bold">GOOGLE_SHEET_CSV_URL</code> في أعلى قسم JavaScript داخل الملف.
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-200">
+          <button type="button" onclick="resetSettings()" class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition">استعادة الافتراضي</button>
+          <button type="submit" class="px-6 py-2.5 rounded-xl bg-sky-500 hover:bg-sky-600 text-white text-sm font-extrabold shadow-glowBlue transition">حفظ وتحديث المتجر</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ===================== TOAST NOTIFICATION ===================== -->
+  <div id="toastBox" class="fixed bottom-5 right-5 z-[60] pointer-events-none transition-all duration-300 opacity-0 translate-y-4">
+    <div id="toastMsg" class="px-4 py-3 rounded-2xl bg-[#070D19] text-white border border-sky-400/30 shadow-2xl text-sm font-bold flex items-center gap-2"></div>
+  </div>
+
+  <!-- ===================== JAVASCRIPT ===================== -->
+  <script>
+    /**
+     * =========================================================================
+     *  إعدادات Google Sheets — ضع رابط الجدول المنشور بصيغة CSV هنا
+     *  (في حال تركه فارغاً أو حدث خطأ في الاتصال، سيعرض المتجر 8 منتجات افتراضية تلقائياً)
+     *
+     *  الأعمدة المطلوبة في الجدول:
+     *  id | name | price | old_price | category | condition | image
+     * =========================================================================
+     */
+    const GOOGLE_SHEET_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vQtrBz9dW8w_CduxgIB4qsTL2V5we9GbFy6yjC_7jHB708lM9FfpWi4Bb0wBsaqmBSS_aoqRvh_Iulx/pub?output=csv";
+
+    /**
+     * إعدادات الهوية والتواصل الرسمية لمتجر رفيق فون العكاري
+     */
+    const DEFAULT_STORE_CONFIG = {
+      nameAr: "رفيق فون العكاري",
+      nameEn: "RAFIQ PHONE AKKARI",
+      whatsappNumber: "212703060971",       // صيغة رابط واتساب
+      displayPhone: "+212 703-060971",        // الرقم الظاهر للمستخدم
+      email: "youssefrafiq123@gmail.com",
+      mapsUrl: "https://maps.app.goo.gl/X9QfxL1DzeZWBYVN8?g_st=ac",
+      logoMode: "official",                // "official" | "svg" | "custom"
+      customLogoUrl: "",                   // رابط مخصص لصورة الشعار (اختياري)
+      coverUrl: "",                        // رابط مخصص لصورة الغلاف (اختياري)
+      sheetUrl: GOOGLE_SHEET_CSV_URL,
+      socials: {
+        facebook: "https://www.facebook.com/profile.php?id=100036214345336",
+        instagram: "https://www.instagram.com/rafiq_phone",
+        tiktok: "https://www.tiktok.com/@rafiqstore03",
+        youtube: "https://www.youtube.com/@mahirrafiq5982"
+      }
+    };
+
+    // الشعار الرسمي المرفق (مدمج بصيغة Base64 ليعمل المتجر دون إنترنت أو استضافة صور خارجية)
+    const OFFICIAL_LOGO_DATA_URI = "data:image/jpeg;base64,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";
+
+    // شعار دائري احترافي مدمج (SVG) باللون الأسود والأبيض والذهبي والأزرق التقني
+    const CIRCULAR_SVG_LOGO = `
+      <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" class="w-full h-full">
+        <defs>
+          <linearGradient id="goldRing" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#FDE68A"/>
+            <stop offset="50%" stop-color="#D4AF37"/>
+            <stop offset="100%" stop-color="#926B18"/>
+          </linearGradient>
+          <linearGradient id="techGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#38BDF8"/>
+            <stop offset="100%" stop-color="#0284C7"/>
+          </linearGradient>
+          <path id="topArc" d="M 30,100 A 70,70 0 1,1 170,100" />
+          <path id="botArc" d="M 172,102 A 72,72 0 1,1 28,102" />
+        </defs>
+        <circle cx="100" cy="100" r="98" fill="#070D19"/>
+        <circle cx="100" cy="100" r="93" fill="none" stroke="url(#goldRing)" stroke-width="5"/>
+        <circle cx="100" cy="100" r="84" fill="none" stroke="url(#techGrad)" stroke-width="1.5" stroke-dasharray="6 4"/>
+        <circle cx="100" cy="100" r="56" fill="#0D172B" stroke="#FFFFFF" stroke-opacity="0.18" stroke-width="1.5"/>
+        <text fill="#FFFFFF" font-size="14" font-weight="900" font-family="Cairo, Arial, sans-serif" letter-spacing="1.6">
+          <textPath href="#topArc" startOffset="50%" text-anchor="middle">RAFIQ PHONE</textPath>
+        </text>
+        <text fill="#FDE68A" font-size="13.5" font-weight="900" font-family="Cairo, Arial, sans-serif" letter-spacing="3">
+          <textPath href="#botArc" startOffset="50%" text-anchor="middle">• AKKARI •</textPath>
+        </text>
+        <!-- Minimalist Smartphone + Bolt Emblem -->
+        <rect x="78" y="62" width="44" height="76" rx="9" fill="#070D19" stroke="url(#goldRing)" stroke-width="3"/>
+        <rect x="83" y="69" width="34" height="54" rx="4" fill="#0F294A"/>
+        <circle cx="100" cy="130" r="3" fill="#FFFFFF"/>
+        <path d="M104 78 L91 98 L100 98 L96 114 L109 94 L100 94 Z" fill="url(#techGrad)"/>
+        <circle cx="94" cy="65.5" r="1.4" fill="#FFFFFF" opacity="0.8"/>
+      </svg>
+    `;
+
+    /**
+     * 8 منتجات تجريبية افتراضية تعمل فوراً عند غياب رابط Google Sheets أو خطأ الاتصال
+     */
+    const FALLBACK_PRODUCTS = [
+      {
+        id: "1",
+        name: "iPhone 15 Pro Max 256GB — Natural Titanium",
+        price: 12900,
+        old_price: 13800,
+        category: "هواتف جديدة",
+        condition: "جديد",
+        image: ""
+      },
+      {
+        id: "2",
+        name: "Samsung Galaxy S24 Ultra 5G — 512GB",
+        price: 11800,
+        old_price: 12900,
+        category: "هواتف جديدة",
+        condition: "جديد",
+        image: ""
+      },
+      {
+        id: "3",
+        name: "iPhone 13 128GB (بطارية 92% • حالة ممتازة)",
+        price: 4950,
+        old_price: 5500,
+        category: "هواتف مستعملة",
+        condition: "مستعمل",
+        image: ""
+      },
+      {
+        id: "4",
+        name: "Samsung Galaxy S22 5G — 128GB (مفحوص ومضمون)",
+        price: 3100,
+        old_price: 3600,
+        category: "هواتف مستعملة",
+        condition: "مستعمل",
+        image: ""
+      },
+      {
+        id: "5",
+        name: "شاحن Apple 20W USB-C الأصلي + كابل سريع",
+        price: 249,
+        old_price: 320,
+        category: "إكسسوارات",
+        condition: "أصلي",
+        image: ""
+      },
+      {
+        id: "6",
+        name: "سماعات لاسلكية Pro ANC (جودة اقتصادية)",
+        price: 149,
+        old_price: 199,
+        category: "إكسسوارات",
+        condition: "عادي",
+        image: ""
+      },
+      {
+        id: "7",
+        name: "شحن جواهر فري فاير — 560 جوهرة (Free Fire)",
+        price: 65,
+        old_price: 75,
+        category: "شحن الألعاب",
+        condition: "شحن",
+        image: ""
+      },
+      {
+        id: "8",
+        name: "شحن شدات ببجي موبايل — 660 UC (PUBG Mobile)",
+        price: 115,
+        old_price: 130,
+        category: "شحن الألعاب",
+        condition: "شحن",
+        image: ""
+      }
+    ];
+
+    /**
+     * قائمة خدمات الصيانة والبرمجة الرسمية
+     */
+    const SERVICES = [
+      {
+        id: "wa-apps",
+        title: "تثبيت وتفعيل واتساب والتطبيقات",
+        desc: "تثبيت وتفعيل واتساب والتطبيقات الأساسية، نقل المحادثات والبيانات بأمان، وحل مشاكل التحديثات والإشعارات.",
+        badge: "خدمة سريعة ⚡",
+        icon: `<svg class="w-7 h-7" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"/></svg>`,
+        accent: "from-emerald-500/25 to-teal-500/10 text-emerald-300 border-emerald-400/30"
+      },
+      {
+        id: "phone-format",
+        title: "فورمات وتحديث الهواتف (iPhone & Android)",
+        desc: "إعادة ضبط المصنع الآمنة، تحديث نظام التشغيل لآخر إصدار، إزالة الفيروسات وتسريع الأداء لجميع الماركات.",
+        badge: "iPhone & Android",
+        icon: `<svg class="w-7 h-7" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z"/></svg>`,
+        accent: "from-sky-500/25 to-blue-500/10 text-sky-300 border-sky-400/30"
+      },
+      {
+        id: "unlock-flash",
+        title: "فك تشفير وتفليش الهواتف (Déblocage & Flash)",
+        desc: "فك قفل الشبكات والحماية، إصلاح أخطاء السوفتوير وإعادة تثبيت الروم الرسمي بأدوات برمجة احترافية.",
+        badge: "Déblocage & Flash",
+        icon: `<svg class="w-7 h-7" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M8 11V7a4 4 0 118 0m-4 8v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2z"/></svg>`,
+        accent: "from-amber-500/25 to-orange-500/10 text-amber-300 border-amber-400/30"
+      },
+      {
+        id: "pc-repair",
+        title: "صيانة وإصلاح الحواسب (Hardware & Software)",
+        desc: "فحص وإصلاح الأعطال المادية والبرمجية، تغيير القطع والبطاريات والشاشات، التنظيف الحراري وترقية SSD / RAM.",
+        badge: "Hardware & Software",
+        icon: `<svg class="w-7 h-7" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>`,
+        accent: "from-indigo-500/25 to-sky-500/10 text-indigo-300 border-indigo-400/30"
+      },
+      {
+        id: "windows-install",
+        title: "فورمات وتثبيت الويندوز والبرامج للحواسب",
+        desc: "تثبيت Windows 10/11 مستقر مع كامل التعريفات وبرامج الأوفيس والحماية لضمان أفضل سرعة لحاسوبك.",
+        badge: "Windows 10 / 11",
+        icon: `<svg class="w-7 h-7" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>`,
+        accent: "from-cyan-500/25 to-sky-500/10 text-cyan-300 border-cyan-400/30"
+      },
+      {
+        id: "custom-consult",
+        title: "استشارة تقنية أو عطل آخر؟",
+        desc: "تواصل معنا مباشرة واشرح مشكل هاتفك أو حاسوبك وسنقدم لك التشخيص والتقدير المناسب عبر واتساب.",
+        badge: "تشخيص مجاني 💬",
+        icon: `<svg class="w-7 h-7" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M18.364 5.636l-3.536 3.536m0 5.656l3.536 3.536M9.172 9.172L5.636 5.636m3.536 9.192l-3.536 3.536M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-5 0a4 4 0 11-8 0 4 4 0 018 0z"/></svg>`,
+        accent: "from-purple-500/25 to-sky-500/10 text-purple-300 border-purple-400/30"
+      }
+    ];
+
+    const CATEGORIES = ["الكل", "هواتف جديدة", "هواتف مستعملة", "إكسسوارات", "شحن الألعاب"];
+    const STORAGE_KEYS = {
+      cart: "rafiq_phone_cart_v1",
+      config: "rafiq_phone_config_v1"
+    };
+
+    // State
+    let storeConfig = loadConfig();
+    let products = [];
+    let activeCategory = "الكل";
+    let cart = loadCart();
+    let toastTimer = null;
+
+    // =================== HELPERS ===================
+    function escapeHtml(str) {
+      return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function formatPrice(val) {
+      const n = Number(val) || 0;
+      return n.toLocaleString("fr-FR", { maximumFractionDigits: 2 }) + " د.م";
+    }
+
+    function parsePrice(val) {
+      if (typeof val === "number") return isFinite(val) ? val : 0;
+      let s = String(val ?? "").trim();
+      if (!s) return 0;
+      // Convert Arabic-Indic & Persian digits to Western digits
+      s = s.replace(/[\u0660-\u0669]/g, d => String(d.charCodeAt(0) - 0x0660))
+           .replace(/[\u06F0-\u06F9]/g, d => String(d.charCodeAt(0) - 0x06F0));
+      // Normalize Arabic decimal/thousands separators and remove currency words
+      s = s.replace(/[\u066C\u00A0\s]/g, "")   // Arabic thousands separator & spaces
+           .replace(/\u066B/g, ".")             // Arabic decimal separator
+           .replace(/د\.?\s*م\.?|dh|mad/gi, "") // Currency labels
+           .replace(/[^\d.,-]/g, "");
+      // Handle Western thousands vs decimal commas
+      if (s.includes(",") && s.includes(".")) {
+        if (s.lastIndexOf(",") > s.lastIndexOf(".")) {
+          s = s.replace(/\./g, "").replace(",", ".");
+        } else {
+          s = s.replace(/,/g, "");
+        }
+      } else if (s.includes(",")) {
+        const parts = s.split(",");
+        if (parts.length === 2 && parts[1].length <= 2) {
+          s = parts[0] + "." + parts[1];
+        } else {
+          s = s.replace(/,/g, "");
+        }
+      }
+      const num = parseFloat(s);
+      return isFinite(num) ? num : 0;
+    }
+
+    function normalizeImageUrl(rawUrl) {
+      const u = String(rawUrl ?? "").trim();
+      if (!u || /^\[.*\]$/.test(u)) return "";
+      if (!/^https?:\/\//i.test(u) && !u.startsWith("data:image/")) return "";
+      // Auto-convert Google Drive file links to direct image links
+      const driveMatch = u.match(/drive\.google\.com\/file\/d\/([^/]+)/i) || u.match(/drive\.google\.com\/open\?id=([^&]+)/i);
+      if (driveMatch) {
+        return `https://drive.google.com/uc?export=view&id=${driveMatch[1]}`;
+      }
+      return u;
+    }
+
+    function isGamingProduct(p) {
+      const cat = String(p.category || "").toLowerCase();
+      const cond = String(p.condition || "").toLowerCase();
+      return cat.includes("ألعاب") || cat.includes("العاب") || cat.includes("شحن") || cond.includes("شحن") || cat.includes("gaming");
+    }
+
+    function getConditionBadge(condition) {
+      const c = String(condition || "").trim().toLowerCase();
+      if (c.includes("الأكثر مبيع") || c.includes("الاكثر مبيع") || c.includes("best")) {
+        return { label: "الأكثر مبيعاً 🔥", cls: "bg-gradient-to-l from-amber-500 to-orange-500 text-white shadow-sm" };
+      }
+      if (c.includes("عرض خاص") || c.includes("تخفيض") || c.includes("offer") || c.includes("promo")) {
+        return { label: "عرض خاص 🏷️", cls: "bg-rose-600 text-white shadow-sm" };
+      }
+      if (c.includes("جديد") || c === "new") {
+        return { label: "جديد", cls: "bg-emerald-600 text-white shadow-sm" };
+      }
+      if (c.includes("مستعمل") || c.includes("used") || c.includes("ممتاز")) {
+        return { label: "مستعمل - حالة ممتازة", cls: "bg-orange-500 text-white shadow-sm" };
+      }
+      if (c.includes("أصلي") || c.includes("اصلي") || c.includes("original")) {
+        return { label: "أصلي 100%", cls: "bg-gradient-to-l from-amber-500 to-sky-600 text-white shadow-sm" };
+      }
+      if (c.includes("شحن") || c.includes("topup") || c.includes("game")) {
+        return { label: "شحن فوري ⚡", cls: "bg-gradient-to-l from-sky-500 to-indigo-600 text-white shadow-sm" };
+      }
+      if (c && !c.includes("عادي") && !c.includes("اقتصادي")) {
+        return { label: condition.trim(), cls: "bg-sky-600 text-white shadow-sm" };
+      }
+      return { label: "عادي / اقتصادي", cls: "bg-slate-600 text-white shadow-sm" };
+    }
+
+    // Crisp fallback SVG artwork generator for products without an image URL
+    function buildProductArtwork(p) {
+      const name = String(p.name || "").toLowerCase();
+      const cat = String(p.category || "");
+      let bg1 = "#0D172B", bg2 = "#1E3A5F", accent = "#38BDF8", icon = "";
+
+      if (name.includes("free fire") || name.includes("فري فاير") || name.includes("جواهر")) {
+        bg1 = "#1A0B2E"; bg2 = "#4A1038"; accent = "#FB923C";
+        icon = `<polygon points="160,48 205,90 160,178 115,90" fill="#38BDF8" stroke="#FDE68A" stroke-width="5"/>
+                <polygon points="160,48 182,90 160,178 138,90" fill="#7DD3FC" opacity="0.65"/>
+                <text x="160" y="216" text-anchor="middle" fill="#FFFFFF" font-size="18" font-weight="900" font-family="Cairo, Arial">FREE FIRE</text>`;
+      } else if (name.includes("pubg") || name.includes("ببجي") || name.includes("uc")) {
+        bg1 = "#111827"; bg2 = "#3B2F13"; accent = "#F59E0B";
+        icon = `<circle cx="160" cy="110" r="56" fill="#0F172A" stroke="#FBBF24" stroke-width="6"/>
+                <text x="160" y="122" text-anchor="middle" fill="#FDE68A" font-size="38" font-weight="900" font-family="Cairo, Arial">UC</text>
+                <text x="160" y="216" text-anchor="middle" fill="#FFFFFF" font-size="18" font-weight="900" font-family="Cairo, Arial">PUBG MOBILE</text>`;
+      } else if (isGamingProduct(p)) {
+        bg1 = "#0F172A"; bg2 = "#1E1B4B"; accent = "#818CF8";
+        icon = `<rect x="88" y="72" width="144" height="84" rx="34" fill="#1E293B" stroke="#38BDF8" stroke-width="4"/>
+                <path d="M126 102 v24 M114 114 h24" stroke="#38BDF8" stroke-width="6" stroke-linecap="round"/>
+                <circle cx="192" cy="106" r="6" fill="#FBBF24"/><circle cx="206" cy="120" r="6" fill="#34D399"/>
+                <text x="160" y="212" text-anchor="middle" fill="#FFFFFF" font-size="16" font-weight="800" font-family="Cairo, Arial">شحن الألعاب الفوري</text>`;
+      } else if (name.includes("شاحن") || name.includes("charger") || name.includes("كابل")) {
+        bg1 = "#0C192C"; bg2 = "#13315C"; accent = "#FBBF24";
+        icon = `<rect x="118" y="74" width="84" height="92" rx="14" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="3"/>
+                <rect x="140" y="50" width="10" height="26" rx="3" fill="#CBD5E1"/>
+                <rect x="170" y="50" width="10" height="26" rx="3" fill="#CBD5E1"/>
+                <path d="M164 98 L148 122 H160 L156 144 L172 118 H160 Z" fill="#0EA5E9"/>
+                <text x="160" y="212" text-anchor="middle" fill="#FDE68A" font-size="15" font-weight="800" font-family="Cairo, Arial">FAST CHARGE 20W</text>`;
+      } else if (name.includes("سماعات") || name.includes("airpods") || name.includes("earbuds")) {
+        bg1 = "#111827"; bg2 = "#1F2937"; accent = "#38BDF8";
+        icon = `<rect x="108" y="88" width="104" height="78" rx="28" fill="#F8FAFC" stroke="#94A3B8" stroke-width="3"/>
+                <line x1="108" y1="118" x2="212" y2="118" stroke="#CBD5E1" stroke-width="3"/>
+                <circle cx="160" cy="134" r="4" fill="#22C55E"/>
+                <circle cx="136" cy="74" r="14" fill="#E2E8F0"/><rect x="132" y="74" width="8" height="22" rx="4" fill="#E2E8F0"/>
+                <circle cx="184" cy="74" r="14" fill="#E2E8F0"/><rect x="180" y="74" width="8" height="22" rx="4" fill="#E2E8F0"/>
+                <text x="160" y="212" text-anchor="middle" fill="#FFFFFF" font-size="15" font-weight="800" font-family="Cairo, Arial">WIRELESS AUDIO</text>`;
+      } else {
+        // Smartphone illustration
+        const isUsed = cat.includes("مستعمل") || String(p.condition).includes("مستعمل");
+        const isSamsung = name.includes("samsung") || name.includes("galaxy");
+        bg1 = isUsed ? "#1F140A" : "#070D19";
+        bg2 = isUsed ? "#45230A" : (isSamsung ? "#0B2545" : "#112240");
+        accent = isUsed ? "#FB923C" : (isSamsung ? "#38BDF8" : "#D4AF37");
+        const bodyColor = isSamsung ? "#1E293B" : "#27272A";
+        const cams = isSamsung
+          ? `<circle cx="140" cy="78" r="6" fill="#090D16" stroke="#94A3B8" stroke-width="1.5"/>
+             <circle cx="140" cy="94" r="6" fill="#090D16" stroke="#94A3B8" stroke-width="1.5"/>
+             <circle cx="140" cy="110" r="6" fill="#090D16" stroke="#94A3B8" stroke-width="1.5"/>
+             <circle cx="156" cy="84" r="3" fill="#FDE68A"/>`
+          : `<rect x="128" y="64" width="32" height="34" rx="8" fill="#111827" stroke="#64748B" stroke-width="1.5"/>
+             <circle cx="137" cy="73" r="5" fill="#090D16" stroke="#94A3B8" stroke-width="1.2"/>
+             <circle cx="137" cy="88" r="5" fill="#090D16" stroke="#94A3B8" stroke-width="1.2"/>
+             <circle cx="151" cy="80.5" r="5" fill="#090D16" stroke="#94A3B8" stroke-width="1.2"/>`;
+        icon = `<rect x="118" y="52" width="84" height="134" rx="16" fill="${bodyColor}" stroke="${accent}" stroke-width="3"/>
+                ${cams}
+                <text x="160" y="218" text-anchor="middle" fill="#FFFFFF" font-size="14" font-weight="800" font-family="Cairo, Arial">${isSamsung ? "SAMSUNG GALAXY" : "SMARTPHONE"}</text>`;
+      }
+
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 240">
+        <defs>
+          <linearGradient id="g" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="${bg1}"/>
+            <stop offset="100%" stop-color="${bg2}"/>
+          </linearGradient>
+        </defs>
+        <rect width="320" height="240" fill="url(#g)"/>
+        <circle cx="270" cy="40" r="65" fill="${accent}" opacity="0.12"/>
+        <circle cx="45" cy="200" r="55" fill="#38BDF8" opacity="0.09"/>
+        ${icon}
+      </svg>`;
+      return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
+    }
+
+    function showToast(msg, type = "info") {
+      const box = document.getElementById("toastBox");
+      const el = document.getElementById("toastMsg");
+      const border = type === "error" ? "border-rose-400/60" : type === "success" ? "border-emerald-400/60" : "border-sky-400/40";
+      el.className = `px-4 py-3 rounded-2xl bg-[#070D19] text-white border ${border} shadow-2xl text-sm font-bold flex items-center gap-2`;
+      el.innerHTML = msg;
+      box.classList.remove("opacity-0", "translate-y-4");
+      box.classList.add("opacity-100", "translate-y-0");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        box.classList.add("opacity-0", "translate-y-4");
+        box.classList.remove("opacity-100", "translate-y-0");
+      }, 3200);
+    }
+
+    // =================== CONFIG & BRANDING ===================
+    function loadConfig() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEYS.config);
+        if (!raw) return { ...DEFAULT_STORE_CONFIG };
+        const parsed = JSON.parse(raw);
+        return {
+          ...DEFAULT_STORE_CONFIG,
+          ...parsed,
+          sheetUrl: parsed.sheetUrl || GOOGLE_SHEET_CSV_URL,
+          socials: { ...DEFAULT_STORE_CONFIG.socials }
+        };
+      } catch {
+        return { ...DEFAULT_STORE_CONFIG };
+      }
+    }
+
+    function getLogoHtml(isHero = false) {
+      if (storeConfig.logoMode === "custom" && storeConfig.customLogoUrl) {
+        return `<img src="${escapeHtml(storeConfig.customLogoUrl)}" alt="${escapeHtml(storeConfig.nameEn)}" class="w-full h-full ${isHero ? 'object-contain' : 'object-cover'}" onerror="this.style.display='none'; this.parentElement.innerHTML=CIRCULAR_SVG_LOGO;" />`;
+      }
+      if (storeConfig.logoMode === "svg") {
+        return CIRCULAR_SVG_LOGO;
+      }
+      // Default: official uploaded logo (falls back to circular SVG if placeholder wasn't injected)
+      if (OFFICIAL_LOGO_DATA_URI.startsWith("data:image/")) {
+        return `<img src="${OFFICIAL_LOGO_DATA_URI}" alt="${escapeHtml(storeConfig.nameEn)}" class="w-full h-full object-contain bg-white" />`;
+      }
+      return CIRCULAR_SVG_LOGO;
+    }
+
+    function renderBrandingAndSocials() {
+      document.getElementById("headerLogoSlot").innerHTML = getLogoHtml(false);
+      document.getElementById("footerLogoSlot").innerHTML = getLogoHtml(false);
+      document.getElementById("heroLogoShowcase").innerHTML = getLogoHtml(true);
+
+      const coverEl = document.getElementById("heroCoverBg");
+      if (storeConfig.coverUrl) {
+        coverEl.style.backgroundImage = `url('${storeConfig.coverUrl.replace(/'/g, "\\'")}')`;
+        coverEl.classList.remove("opacity-0");
+        coverEl.classList.add("opacity-30");
+      } else {
+        coverEl.style.backgroundImage = "none";
+      }
+
+      const socials = [
+        {
+          name: "Facebook",
+          url: storeConfig.socials.facebook,
+          hover: "hover:bg-[#1877F2] hover:border-[#1877F2]",
+          svg: `<svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M22 12c0-5.52-4.48-10-10-10S2 6.48 2 12c0 4.99 3.66 9.12 8.44 9.88v-6.99H7.9V12h2.54V9.8c0-2.51 1.49-3.89 3.78-3.89 1.09 0 2.24.19 2.24.19v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56V12h2.78l-.44 2.89h-2.34v6.99C18.34 21.12 22 16.99 22 12z"/></svg>`
+        },
+        {
+          name: "Instagram",
+          url: storeConfig.socials.instagram,
+          hover: "hover:bg-gradient-to-tr hover:from-amber-500 hover:via-pink-500 hover:to-purple-600 hover:border-pink-400",
+          svg: `<svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M12 2.16c3.2 0 3.58.01 4.85.07 3.25.15 4.77 1.69 4.92 4.92.06 1.27.07 1.65.07 4.85s-.01 3.58-.07 4.85c-.15 3.23-1.66 4.77-4.92 4.92-1.27.06-1.64.07-4.85.07s-3.58-.01-4.85-.07c-3.26-.15-4.77-1.7-4.92-4.92-.06-1.27-.07-1.65-.07-4.85s.01-3.58.07-4.85C2.38 3.92 3.9 2.38 7.15 2.23 8.42 2.17 8.8 2.16 12 2.16zm0-2.16C8.74 0 8.33.01 7.05.07 2.7.27.27 2.69.07 7.05.01 8.33 0 8.74 0 12s.01 3.67.07 4.95c.2 4.36 2.62 6.78 6.98 6.98 1.28.06 1.69.07 4.95.07s3.67-.01 4.95-.07c4.35-.2 6.78-2.62 6.98-6.98.06-1.28.07-1.69.07-4.95s-.01-3.67-.07-4.95c-.2-4.35-2.62-6.78-6.98-6.98C15.67.01 15.26 0 12 0zm0 5.84A6.16 6.16 0 1018.16 12 6.16 6.16 0 0012 5.84zM12 16a4 4 0 114-4 4 4 0 01-4 4zm6.41-11.85a1.44 1.44 0 101.44 1.44 1.44 1.44 0 00-1.44-1.44z"/></svg>`
+        },
+        {
+          name: "TikTok",
+          url: storeConfig.socials.tiktok,
+          hover: "hover:bg-sky-500 hover:border-sky-400",
+          svg: `<svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-5.2 1.74 2.89 2.89 0 012.31-4.64 2.93 2.93 0 01.88.13V9.4a6.84 6.84 0 00-1-.05A6.33 6.33 0 005 20.1a6.34 6.34 0 0010.86-4.43v-7a8.16 8.16 0 004.77 1.52v-3.4a4.85 4.85 0 01-1-.1z"/></svg>`
+        },
+        {
+          name: "YouTube",
+          url: storeConfig.socials.youtube,
+          hover: "hover:bg-[#FF0000] hover:border-[#FF0000]",
+          svg: `<svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M23.5 6.19a3.02 3.02 0 00-2.12-2.14C19.5 3.55 12 3.55 12 3.55s-7.5 0-9.38.5A3.02 3.02 0 00.5 6.19C0 8.07 0 12 0 12s0 3.93.5 5.81a3.02 3.02 0 002.12 2.14c1.88.5 9.38.5 9.38.5s7.5 0 9.38-.5a3.02 3.02 0 002.12-2.14C24 15.93 24 12 24 12s0-3.93-.5-5.81zM9.55 15.57V8.43L15.82 12l-6.27 3.57z"/></svg>`
+        }
+      ];
+
+      const makeIcons = (sizeCls) => socials.map(s => `
+        <a href="${escapeHtml(s.url)}" target="_blank" rel="noopener" title="${escapeHtml(s.name)}" aria-label="${escapeHtml(s.name)}"
+           class="${sizeCls} rounded-xl bg-white/5 border border-white/10 text-slate-200 hover:text-white ${s.hover} flex items-center justify-center transition">
+          ${s.svg}
+        </a>
+      `).join("");
+
+      document.getElementById("headerSocials").innerHTML = makeIcons("w-8 h-8");
+      document.getElementById("mobileSocials").innerHTML = makeIcons("w-9 h-9");
+      document.getElementById("footerSocials").innerHTML = makeIcons("w-10 h-10");
+    }
+
+    // =================== CSV PARSER (RFC 4180) ===================
+    function parseCSV(text) {
+      const clean = String(text || "").replace(/^\uFEFF/, "");
+      const rows = [];
+      let row = [];
+      let field = "";
+      let inQuotes = false;
+
+      for (let i = 0; i < clean.length; i++) {
+        const ch = clean[i];
+        const next = clean[i + 1];
+        if (inQuotes) {
+          if (ch === '"' && next === '"') {
+            field += '"';
+            i++;
+          } else if (ch === '"') {
+            inQuotes = false;
+          } else {
+            field += ch;
+          }
+        } else {
+          if (ch === '"') {
+            inQuotes = true;
+          } else if (ch === ",") {
+            row.push(field.trim());
+            field = "";
+          } else if (ch === "\r" && next === "\n") {
+            row.push(field.trim());
+            if (row.some(cell => cell !== "")) rows.push(row);
+            row = [];
+            field = "";
+            i++;
+          } else if (ch === "\n" || ch === "\r") {
+            row.push(field.trim());
+            if (row.some(cell => cell !== "")) rows.push(row);
+            row = [];
+            field = "";
+          } else {
+            field += ch;
+          }
+        }
+      }
+      row.push(field.trim());
+      if (row.some(cell => cell !== "")) rows.push(row);
+
+      if (rows.length < 2) return [];
+      const headers = rows[0].map(h => h.toLowerCase().trim());
+
+      return rows.slice(1).map((cols, idx) => {
+        const obj = {};
+        headers.forEach((h, i) => { obj[h] = cols[i] ?? ""; });
+        // Support both 7-col schema (id,name,price,old_price,category,condition,image)
+        // and 5-col schema (name,price,category,badge,image)
+        const name = (obj.name || obj["الاسم"] || obj["اسم المنتج"] || "").trim();
+        if (!name) return null;
+        return {
+          id: String(obj.id || obj["id"] || (idx + 1)),
+          name,
+          price: parsePrice(obj.price ?? obj["السعر"]),
+          old_price: parsePrice(obj.old_price ?? obj["السعر القديم"] ?? 0),
+          category: (obj.category || obj["التصنيف"] || "إكسسوارات").trim(),
+          condition: (obj.condition || obj.badge || obj["الحالة"] || obj["الشارة"] || "جديد").trim(),
+          image: normalizeImageUrl(obj.image || obj["الصورة"] || "")
+        };
+      }).filter(Boolean);
+    }
+
+    function setDataSourceStatus(mode, count) {
+      const badge = document.getElementById("dataSourceBadge");
+      if (mode === "live") {
+        badge.className = "inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-bold";
+        badge.innerHTML = `<span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span><span>متصل بجدول Google Sheets (${count} منتج)</span>`;
+      } else if (mode === "error") {
+        badge.className = "inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-rose-50 border border-rose-200 text-rose-800 text-xs font-bold";
+        badge.innerHTML = `<span class="w-2 h-2 rounded-full bg-rose-500"></span><span>تعذّر الاتصال بالجدول — تم عرض المنتجات الافتراضية</span>`;
+      } else {
+        badge.className = "inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-amber-50 border border-amber-200 text-amber-800 text-xs font-bold";
+        badge.innerHTML = `<span class="w-2 h-2 rounded-full bg-amber-500"></span><span>وضع العرض التجريبي (${count} منتجات افتراضية)</span>`;
+      }
+    }
+
+    async function loadProducts() {
+      const sheetUrl = (storeConfig.sheetUrl || GOOGLE_SHEET_CSV_URL || "").trim();
+      if (!sheetUrl) {
+        products = FALLBACK_PRODUCTS.map(p => ({ ...p }));
+        setDataSourceStatus("demo", products.length);
+        renderCategoryFilters();
+        renderProducts();
+        return;
+      }
+
+      // Show skeleton
+      const loadingEl = document.getElementById("productsLoading");
+      const gridEl = document.getElementById("productsGrid");
+      gridEl.classList.add("hidden");
+      loadingEl.classList.remove("hidden");
+      loadingEl.innerHTML = Array(4).fill(0).map(() => `
+        <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden animate-pulse">
+          <div class="aspect-[4/3] bg-slate-200"></div>
+          <div class="p-4 space-y-3">
+            <div class="h-3 bg-slate-200 rounded w-1/3"></div>
+            <div class="h-4 bg-slate-200 rounded w-4/5"></div>
+            <div class="h-6 bg-slate-200 rounded w-1/2"></div>
+            <div class="h-10 bg-slate-200 rounded-xl w-full"></div>
+          </div>
+        </div>
+      `).join("");
+
+      try {
+        const res = await fetch(sheetUrl, { cache: "no-store" });
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        const csvText = await res.text();
+        const parsed = parseCSV(csvText);
+        if (!parsed.length) throw new Error("CSV empty");
+        products = parsed;
+        setDataSourceStatus("live", products.length);
+        showToast(`✅ تم جلب ${products.length} منتج من Google Sheets بنجاح`, "success");
+      } catch (err) {
+        console.warn("Google Sheets fetch error:", err);
+        products = FALLBACK_PRODUCTS.map(p => ({ ...p }));
+        setDataSourceStatus("error", products.length);
+        showToast("⚠️ تعذّر الاتصال بجدول Google Sheets، تم عرض المنتجات الافتراضية", "error");
+      } finally {
+        loadingEl.classList.add("hidden");
+        gridEl.classList.remove("hidden");
+        renderCategoryFilters();
+        renderProducts();
+      }
+    }
+
+    function reloadProductsFromSheet() {
+      loadProducts();
+    }
+
+    // =================== CATEGORY FILTERS & PRODUCTS RENDER ===================
+    function setCategoryFilter(cat) {
+      activeCategory = cat;
+      renderCategoryFilters();
+      renderProducts();
+    }
+
+    function resetFilters() {
+      activeCategory = "الكل";
+      document.getElementById("searchInput").value = "";
+      document.getElementById("sortSelect").value = "default";
+      renderCategoryFilters();
+      renderProducts();
+    }
+
+    function renderCategoryFilters() {
+      const container = document.getElementById("categoryFilters");
+      container.innerHTML = CATEGORIES.map(cat => {
+        const count = cat === "الكل" ? products.length : products.filter(p => String(p.category).trim() === cat).length;
+        const active = activeCategory === cat;
+        const icon = cat === "شحن الألعاب" ? "⚡ " : cat === "هواتف جديدة" ? "📱 " : cat === "هواتف مستعملة" ? "🔄 " : cat === "إكسسوارات" ? "🎧 " : "✨ ";
+        return `
+          <button onclick="setCategoryFilter('${escapeHtml(cat)}')"
+            class="shrink-0 inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold transition ${
+              active
+                ? "bg-[#070D19] text-white shadow-md ring-2 ring-sky-400/50"
+                : "bg-slate-100 text-slate-700 hover:bg-sky-50 hover:text-sky-700"
+            }">
+            <span>${icon}${escapeHtml(cat)}</span>
+            <span class="px-1.5 py-0.5 rounded-full text-[11px] tabular-nums ${active ? "bg-sky-500 text-white" : "bg-white text-slate-600"}">${count}</span>
+          </button>
+        `;
+      }).join("");
+    }
+
+    function renderProducts() {
+      const query = (document.getElementById("searchInput").value || "").trim().toLowerCase();
+      const sort = document.getElementById("sortSelect").value;
+      const grid = document.getElementById("productsGrid");
+      const empty = document.getElementById("productsEmpty");
+
+      let list = products.filter(p => {
+        const matchCat = activeCategory === "الكل" || String(p.category).trim() === activeCategory;
+        const matchQuery = !query || `${p.name} ${p.category} ${p.condition}`.toLowerCase().includes(query);
+        return matchCat && matchQuery;
+      });
+
+      if (sort === "price-asc") list.sort((a, b) => a.price - b.price);
+      else if (sort === "price-desc") list.sort((a, b) => b.price - a.price);
+      else if (sort === "discount") {
+        const disc = p => (p.old_price > p.price ? (p.old_price - p.price) / p.old_price : 0);
+        list.sort((a, b) => disc(b) - disc(a));
+      }
+
+      if (!list.length) {
+        grid.innerHTML = "";
+        empty.classList.remove("hidden");
+        return;
+      }
+      empty.classList.add("hidden");
+
+      grid.innerHTML = list.map(p => {
+        const badge = getConditionBadge(p.condition);
+        const gaming = isGamingProduct(p);
+        const fallbackImg = buildProductArtwork(p);
+        const imgSrc = p.image ? escapeHtml(p.image) : fallbackImg;
+        const hasDiscount = p.old_price && p.old_price > p.price;
+        const discPct = hasDiscount ? Math.round(((p.old_price - p.price) / p.old_price) * 100) : 0;
+
+        return `
+          <article class="product-card bg-white border border-slate-200/90 rounded-2xl overflow-hidden shadow-cardSoft hover:shadow-xl hover:border-sky-300 transition-all duration-300 flex flex-col">
+            <!-- Image Container -->
+            <div class="relative aspect-[4/3] bg-slate-900 overflow-hidden">
+              <img src="${imgSrc}" alt="${escapeHtml(p.name)}" loading="lazy"
+                class="product-img w-full h-full object-cover"
+                onerror="if(this.dataset.fb!=='1'){this.dataset.fb='1';this.src='${fallbackImg}';}" />
+
+              <!-- Condition Badge (Corner) -->
+              <span class="absolute top-3 right-3 px-2.5 py-1 rounded-full text-[11px] font-extrabold ${badge.cls}">
+                ${escapeHtml(badge.label)}
+              </span>
+
+              <!-- Discount Badge -->
+              ${hasDiscount ? `
+                <span class="absolute top-3 left-3 px-2 py-1 rounded-full bg-rose-600 text-white text-[11px] font-black shadow-sm tabular-nums">
+                  -${discPct}%
+                </span>
+              ` : ""}
+            </div>
+
+            <!-- Card Body -->
+            <div class="p-4 flex-1 flex flex-col">
+              <div class="text-[11px] font-bold text-sky-600 mb-1 flex items-center justify-between">
+                <span>${escapeHtml(p.category)}</span>
+                <span class="text-slate-400 font-semibold">#${escapeHtml(p.id)}</span>
+              </div>
+
+              <h3 class="text-sm sm:text-[15px] font-extrabold text-slate-900 leading-snug line-clamp-2 min-h-[2.6rem]">
+                ${escapeHtml(p.name)}
+              </h3>
+
+              <!-- Pricing -->
+              <div class="mt-3 flex items-baseline gap-2">
+                <span class="text-lg font-black text-slate-950 tabular-nums">${formatPrice(p.price)}</span>
+                ${hasDiscount ? `<span class="text-xs font-bold text-slate-400 line-through tabular-nums">${formatPrice(p.old_price)}</span>` : ""}
+              </div>
+
+              <!-- Player ID Field (Only for Gaming Top-Up) -->
+              ${gaming ? `
+                <div class="mt-3 p-2.5 rounded-xl bg-sky-50 border border-sky-200">
+                  <label for="pid-${escapeHtml(p.id)}" class="block text-[11px] font-extrabold text-sky-800 mb-1">
+                    🎮 معرف اللاعب (Player ID) <span class="text-rose-500">*</span>
+                  </label>
+                  <input id="pid-${escapeHtml(p.id)}" type="text" dir="ltr" inputmode="text"
+                    placeholder="أدخل ID اللاعب هنا..."
+                    class="w-full px-2.5 py-2 rounded-lg bg-white border border-sky-300 text-xs font-bold text-slate-900 text-left placeholder:text-slate-400 placeholder:text-right focus:outline-none focus:ring-2 focus:ring-sky-500" />
+                </div>
+              ` : ""}
+
+              <!-- Buttons -->
+              <div class="mt-auto pt-4 flex items-center gap-2">
+                <button onclick="addToCart('${escapeHtml(p.id)}')"
+                  class="flex-1 py-2.5 px-3 rounded-xl bg-[#070D19] hover:bg-sky-600 text-white font-bold text-xs sm:text-sm transition active:scale-95 flex items-center justify-center gap-1.5">
+                  <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6m0 0v6m0-6h6m-6 0H6" />
+                  </svg>
+                  أضف للسلة
+                </button>
+                <button onclick="quickWhatsAppInquiry('${escapeHtml(p.id)}')" title="طلب سريع عبر واتساب"
+                  class="p-2.5 rounded-xl bg-[#25D366]/15 hover:bg-[#25D366] text-emerald-700 hover:text-white transition" aria-label="طلب سريع عبر واتساب">
+                  <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24">
+                    <path d="M20.52 3.48A11.86 11.86 0 0012.06 0C5.5 0 .16 5.34.16 11.9c0 2.1.55 4.14 1.6 5.95L.05 24l6.3-1.65a11.86 11.86 0 005.71 1.46h.01c6.55 0 11.9-5.34 11.9-11.9 0-3.18-1.24-6.17-3.45-8.43zM12.07 21.8h-.01a9.87 9.87 0 01-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 01-1.51-5.27c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.13 1.03 7 2.9a9.82 9.82 0 012.9 7c0 5.45-4.44 9.89-9.91 9.89z"/>
+                  </svg>
+                </button>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    // =================== SERVICES SECTION ===================
+    function renderServices() {
+      const grid = document.getElementById("servicesGrid");
+      grid.innerHTML = SERVICES.map(srv => `
+        <div class="bg-[#0D172B]/90 hover:bg-[#111F3B] border border-white/10 hover:border-sky-400/40 rounded-3xl p-6 flex flex-col transition-all duration-300 shadow-lg hover:-translate-y-1">
+          <div class="flex items-start justify-between gap-3 mb-4">
+            <div class="w-14 h-14 rounded-2xl bg-gradient-to-br ${srv.accent} border flex items-center justify-center shrink-0">
+              ${srv.icon}
+            </div>
+            <span class="px-2.5 py-1 rounded-full bg-white/5 border border-white/10 text-[11px] font-bold text-slate-200">
+              ${escapeHtml(srv.badge)}
+            </span>
+          </div>
+          <h3 class="text-lg font-extrabold text-white mb-2 leading-snug">${escapeHtml(srv.title)}</h3>
+          <p class="text-sm text-slate-300 leading-relaxed flex-1 mb-5">${escapeHtml(srv.desc)}</p>
+          <button onclick="openServiceModal('${escapeHtml(srv.id)}')"
+            class="w-full py-3 px-4 rounded-xl bg-[#25D366] hover:bg-[#1DA851] text-white font-extrabold text-sm transition active:scale-[0.98] flex items-center justify-center gap-2 shadow-md">
+            <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24">
+              <path d="M20.52 3.48A11.86 11.86 0 0012.06 0C5.5 0 .16 5.34.16 11.9c0 2.1.55 4.14 1.6 5.95L.05 24l6.3-1.65a11.86 11.86 0 005.71 1.46h.01c6.55 0 11.9-5.34 11.9-11.9 0-3.18-1.24-6.17-3.45-8.43z"/>
+            </svg>
+            احجز الخدمة عبر واتساب
+          </button>
+        </div>
+      `).join("");
+    }
+
+    function openServiceModal(serviceId) {
+      const srv = SERVICES.find(s => s.id === serviceId);
+      if (!srv) return;
+      document.getElementById("srvSelectedName").value = srv.title;
+      document.getElementById("serviceModalTitle").textContent = srv.title;
+      const modal = document.getElementById("serviceModal");
+      modal.classList.add("is-open");
+      setTimeout(() => document.getElementById("srvCustName").focus(), 120);
+    }
+
+    function closeServiceModal() {
+      document.getElementById("serviceModal").classList.remove("is-open");
+    }
+
+    function submitServiceBooking(e) {
+      e.preventDefault();
+      const service = document.getElementById("srvSelectedName").value.trim();
+      const name = document.getElementById("srvCustName").value.trim();
+      const device = document.getElementById("srvDevice").value.trim();
+      const desc = document.getElementById("srvDesc").value.trim();
+
+      const msg = [
+        `🛠️ *طلب حجز خدمة صيانة وبرمجة — ${storeConfig.nameAr}*`,
+        `━━━━━━━━━━━━━━━━`,
+        `• *الخدمة:* ${service}`,
+        `• *الاسم الكامل:* ${name}`,
+        `• *نوع الجهاز:* ${device}`,
+        `• *وصف المشكل:* ${desc}`,
+        `━━━━━━━━━━━━━━━━`,
+        `المرجو تأكيد الموعد والتكلفة التقريبية، شكراً!`
+      ].join("\n");
+
+      window.open(`https://wa.me/${storeConfig.whatsappNumber}?text=${encodeURIComponent(msg)}`, "_blank", "noopener");
+      closeServiceModal();
+      e.target.reset();
+      showToast("✅ تم تجهيز طلب حجز الخدمة على واتساب!", "success");
+    }
+
+    // =================== SHOPPING CART ===================
+    function loadCart() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEYS.cart);
+        return raw ? JSON.parse(raw) : [];
+      } catch {
+        return [];
+      }
+    }
+
+    function saveCart() {
+      try { localStorage.setItem(STORAGE_KEYS.cart, JSON.stringify(cart)); } catch {}
+    }
+
+    function addToCart(productId) {
+      const p = products.find(item => String(item.id) === String(productId));
+      if (!p) return;
+
+      let playerId = "";
+      if (isGamingProduct(p)) {
+        const input = document.getElementById(`pid-${p.id}`);
+        playerId = input ? input.value.trim() : "";
+        if (!playerId) {
+          showToast("⚠️ المرجو إدخال معرف اللاعب (Player ID) أولاً!", "error");
+          if (input) {
+            input.focus();
+            input.classList.add("ring-2", "ring-rose-500", "border-rose-500");
+            setTimeout(() => input.classList.remove("ring-2", "ring-rose-500", "border-rose-500"), 2000);
+          }
+          return;
+        }
+      }
+
+      const key = `${p.id}::${playerId}`;
+      const existing = cart.find(item => item.key === key);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        cart.push({
+          key,
+          id: p.id,
+          name: p.name,
+          price: p.price,
+          condition: p.condition,
+          category: p.category,
+          image: p.image,
+          playerId,
+          qty: 1
+        });
+      }
+
+      saveCart();
+      renderCart();
+
+      const badge = document.getElementById("cartCountBadge");
+      badge.classList.remove("pop-once");
+      void badge.offsetWidth;
+      badge.classList.add("pop-once");
+
+      showToast(`✅ تمت إضافة "${escapeHtml(p.name.slice(0, 30))}" إلى السلة`, "success");
+    }
+
+    function quickWhatsAppInquiry(productId) {
+      const p = products.find(item => String(item.id) === String(productId));
+      if (!p) return;
+      const condBadge = getConditionBadge(p.condition).label;
+      let extra = "";
+      if (isGamingProduct(p)) {
+        const input = document.getElementById(`pid-${p.id}`);
+        const pid = input ? input.value.trim() : "";
+        if (pid) extra = `\n• *معرف اللاعب (Player ID):* ${pid}`;
+      }
+      const msg = `السلام عليكم *${storeConfig.nameAr}*،\nأريد طلب/الاستفسار عن هذا المنتج:\n• *المنتج:* ${p.name}\n• *الحالة:* ${condBadge}\n• *السعر:* ${formatPrice(p.price)}${extra}\n• *طريقة الدفع:* الدفع عند الاستلام (COD)`;
+      window.open(`https://wa.me/${storeConfig.whatsappNumber}?text=${encodeURIComponent(msg)}`, "_blank", "noopener");
+    }
+
+    function updateQty(key, delta) {
+      const item = cart.find(i => i.key === key);
+      if (!item) return;
+      item.qty += delta;
+      if (item.qty <= 0) {
+        cart = cart.filter(i => i.key !== key);
+      }
+      saveCart();
+      renderCart();
+    }
+
+    function removeCartItem(key) {
+      cart = cart.filter(i => i.key !== key);
+      saveCart();
+      renderCart();
+    }
+
+    function clearCart() {
+      cart = [];
+      saveCart();
+      renderCart();
+      showToast("🗑️ تم تفريغ سلة المشتريات");
+    }
+
+    function getCartTotal() {
+      return cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+    }
+
+    function renderCart() {
+      const count = cart.reduce((sum, item) => sum + item.qty, 0);
+      document.getElementById("cartCountBadge").textContent = count;
+
+      const listEl = document.getElementById("cartItemsList");
+      const emptyEl = document.getElementById("cartEmptyState");
+      const formEl = document.getElementById("checkoutForm");
+      const footerEl = document.getElementById("cartFooter");
+
+      if (!cart.length) {
+        listEl.innerHTML = "";
+        emptyEl.classList.remove("hidden");
+        formEl.classList.add("hidden");
+        footerEl.classList.add("hidden");
+        return;
+      }
+
+      emptyEl.classList.add("hidden");
+      formEl.classList.remove("hidden");
+      footerEl.classList.remove("hidden");
+
+      listEl.innerHTML = cart.map(item => {
+        const cond = getConditionBadge(item.condition);
+        const fb = buildProductArtwork(item);
+        const imgSrc = item.image ? escapeHtml(item.image) : fb;
+        return `
+          <div class="flex gap-3 p-3 rounded-2xl bg-slate-50 border border-slate-200">
+            <img src="${imgSrc}" alt="${escapeHtml(item.name)}"
+              class="w-16 h-16 rounded-xl object-cover shrink-0 bg-slate-900"
+              onerror="if(this.dataset.fb!=='1'){this.dataset.fb='1';this.src='${fb}';}" />
+            <div class="flex-1 min-w-0">
+              <div class="flex items-start justify-between gap-2">
+                <h5 class="text-xs font-extrabold text-slate-900 leading-snug line-clamp-2">${escapeHtml(item.name)}</h5>
+                <button onclick="removeCartItem('${escapeHtml(item.key)}')" aria-label="حذف" class="text-slate-400 hover:text-rose-600 transition shrink-0">
+                  <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                  </svg>
+                </button>
+              </div>
+              <div class="mt-1 flex flex-wrap items-center gap-1.5">
+                <span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${cond.cls}">${escapeHtml(cond.label)}</span>
+                ${item.playerId ? `<span dir="ltr" class="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-sky-100 text-sky-800">ID: ${escapeHtml(item.playerId)}</span>` : ""}
+              </div>
+              <div class="mt-2 flex items-center justify-between gap-2">
+                <div class="inline-flex items-center gap-1 bg-white border border-slate-200 rounded-lg p-0.5">
+                  <button onclick="updateQty('${escapeHtml(item.key)}', -1)" class="w-6 h-6 rounded-md hover:bg-slate-100 font-black text-slate-700">−</button>
+                  <span class="w-6 text-center text-xs font-black tabular-nums">${item.qty}</span>
+                  <button onclick="updateQty('${escapeHtml(item.key)}', 1)" class="w-6 h-6 rounded-md hover:bg-slate-100 font-black text-slate-700">+</button>
+                </div>
+                <span class="text-xs font-black text-sky-700 tabular-nums">${formatPrice(item.price * item.qty)}</span>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      document.getElementById("cartTotalText").textContent = formatPrice(getCartTotal());
+    }
+
+    function toggleCart(open) {
+      const drawer = document.getElementById("cartDrawer");
+      if (open) {
+        drawer.classList.add("is-open");
+        drawer.setAttribute("aria-hidden", "false");
+        document.body.style.overflow = "hidden";
+      } else {
+        drawer.classList.remove("is-open");
+        drawer.setAttribute("aria-hidden", "true");
+        document.body.style.overflow = "";
+      }
+    }
+
+    function buildOrderMessage() {
+      const name = (document.getElementById("custName").value || "").trim() || "غير محدد";
+      const phone = (document.getElementById("custPhone").value || "").trim() || "غير محدد";
+      const city = (document.getElementById("custCity").value || "").trim() || "غير محدد";
+      const note = (document.getElementById("custNote").value || "").trim();
+
+      const lines = cart.map((item, idx) => {
+        const cond = getConditionBadge(item.condition).label;
+        const pid = item.playerId ? `\n   🎮 *Player ID:* ${item.playerId}` : "";
+        return `${idx + 1}. *${item.name}*\n   • الحالة: ${cond}\n   • الكمية: ${item.qty} × ${formatPrice(item.price)} = *${formatPrice(item.price * item.qty)}*${pid}`;
+      }).join("\n\n");
+
+      return [
+        `🛒 *طلب جديد من متجر ${storeConfig.nameAr}*`,
+        `━━━━━━━━━━━━━━━━`,
+        lines,
+        `━━━━━━━━━━━━━━━━`,
+        `💰 *المجموع الكلي:* ${formatPrice(getCartTotal())}`,
+        `💵 *طريقة الدفع:* الدفع نقداً عند الاستلام (COD)`,
+        ``,
+        `👤 *معلومات الزبون:*`,
+        `• *الاسم الكامل:* ${name}`,
+        `• *رقم الهاتف:* ${phone}`,
+        `• *المدينة:* ${city}`,
+        note ? `• *ملاحظة:* ${note}` : null,
+        ``,
+        `المرجو تأكيد توفر الطلب وموعد التوصيل، شكراً لكم!`
+      ].filter(Boolean).join("\n");
+    }
+
+    function submitOrderToWhatsApp(e) {
+      e.preventDefault();
+      if (!cart.length) return;
+      const msg = buildOrderMessage();
+      window.open(`https://wa.me/${storeConfig.whatsappNumber}?text=${encodeURIComponent(msg)}`, "_blank", "noopener");
+      showToast("✅ تم فتح واتساب لإرسال طلبك بنجاح!", "success");
+    }
+
+    async function copyOrderSummary() {
+      if (!cart.length) return;
+      try {
+        await navigator.clipboard.writeText(buildOrderMessage());
+        showToast("📋 تم نسخ تفاصيل الطلب بنجاح", "success");
+      } catch {
+        showToast("⚠️ لم يتم النسخ تلقائياً، يمكنك الإرسال عبر واتساب مباشرة", "error");
+      }
+    }
+
+    // =================== SETTINGS MODAL ===================
+    function openSettingsModal(focusSection) {
+      document.querySelectorAll('input[name="logoMode"]').forEach(r => {
+        r.checked = r.value === storeConfig.logoMode;
+      });
+      document.getElementById("setCustomLogoUrl").value = storeConfig.customLogoUrl || "";
+      document.getElementById("setCoverUrl").value = storeConfig.coverUrl || "";
+      document.getElementById("setSheetUrl").value = storeConfig.sheetUrl || "";
+      document.getElementById("settingsModal").classList.add("is-open");
+      if (focusSection === "sheets") {
+        setTimeout(() => document.getElementById("setSheetUrl").focus(), 140);
+      }
+    }
+
+    function closeSettingsModal() {
+      document.getElementById("settingsModal").classList.remove("is-open");
+    }
+
+    function saveSettings(e) {
+      e.preventDefault();
+      const selectedMode = document.querySelector('input[name="logoMode"]:checked')?.value || "official";
+      storeConfig = {
+        ...storeConfig,
+        logoMode: selectedMode,
+        customLogoUrl: document.getElementById("setCustomLogoUrl").value.trim(),
+        coverUrl: document.getElementById("setCoverUrl").value.trim(),
+        sheetUrl: document.getElementById("setSheetUrl").value.trim()
+      };
+      try { localStorage.setItem(STORAGE_KEYS.config, JSON.stringify(storeConfig)); } catch {}
+      renderBrandingAndSocials();
+      closeSettingsModal();
+      loadProducts();
+      showToast("✅ تم حفظ الإعدادات وتحديث المتجر", "success");
+    }
+
+    function resetSettings() {
+      try { localStorage.removeItem(STORAGE_KEYS.config); } catch {}
+      storeConfig = { ...DEFAULT_STORE_CONFIG };
+      renderBrandingAndSocials();
+      closeSettingsModal();
+      loadProducts();
+      showToast("تمت استعادة الإعدادات الافتراضية");
+    }
+
+    async function copyCsvHeader() {
+      const header = "id,name,price,old_price,category,condition,image";
+      try {
+        await navigator.clipboard.writeText(header);
+        showToast("📋 تم نسخ ترويسة الأعمدة: " + header, "success");
+      } catch {
+        showToast("⚠️ انسخ السطر يدوياً: " + header, "error");
+      }
+    }
+
+    // =================== MOBILE MENU & KEYBOARD ===================
+    function toggleMobileMenu(force) {
+      const el = document.getElementById("mobileMenu");
+      if (typeof force === "boolean") el.classList.toggle("hidden", !force);
+      else el.classList.toggle("hidden");
+    }
+
+    document.addEventListener("keydown", e => {
+      if (e.key === "Escape") {
+        toggleCart(false);
+        closeServiceModal();
+        closeSettingsModal();
+      }
+    });
+
+    // =================== INIT ===================
+    document.addEventListener("DOMContentLoaded", () => {
+      renderBrandingAndSocials();
+      renderServices();
+      renderCart();
+      loadProducts();
+    });
+  </script>
+</body>
+</html>
